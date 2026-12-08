@@ -1,0 +1,9 @@
+# local test photos (not part of the project)
+example.jpg
+*.log
+node_modules/
+__pycache__/
+*.pyc
+build/
+.claude/settings.local.json
+.env

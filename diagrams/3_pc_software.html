@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CNC multi-head: PC software architecture</title>
+<style>
+  body{font:13px/1.35 Segoe UI,Arial,sans-serif;margin:16px;background:#fff;color:#111;width:1840px}
+  h1{font-size:20px;margin:0 0 4px} .sub{color:#555;margin-bottom:12px}
+  .layer{border:2px solid;border-radius:10px;padding:10px 12px 12px;margin:0 0 6px}
+  .layer>h2{font-size:15px;margin:0 0 8px}
+  .row{display:flex;gap:8px;align-items:stretch}
+  .row+.row{margin-top:8px}
+  .box{flex:1;border:1.5px solid;border-radius:6px;padding:6px 8px;background:#fff}
+  .box b{display:block;margin-bottom:2px}
+  .box ul{margin:2px 0 0 14px;padding:0} .box li{margin:0}
+  .grp{flex:1;border:1.5px dashed #888;border-radius:8px;padding:6px;background:rgba(255,255,255,.5)}
+  .grp>h3{font-size:13px;margin:0 0 6px}
+  .arrow{text-align:center;font-weight:600;color:#333;margin:2px 0 6px}
+  .arrow span{background:#f3f4f6;border:1px solid #bbb;border-radius:12px;padding:2px 12px}
+  .hz{align-self:center;font-size:20px;color:#444;flex:0 0 auto}
+  .ui{border-color:#1e40af;background:#eff6ff} .ui .box{border-color:#1e40af}
+  .tab .box{border-color:#4338ca;background:#eef2ff}
+  .sh .box{border-color:#6d28d9;background:#f5f3ff}
+  .be{border-color:#166534;background:#f0fdf4} .be .box{border-color:#166534}
+  .rt .box,.box.rt{border-color:#c2410c;background:#fff7ed}
+  .box.data{border-color:#a16207;background:#fefce8}
+  .box.safe{border-color:#b91c1c;background:#fef2f2}
+  .fw{border-color:#c2410c;background:#fff7ed}
+  .legend span{display:inline-block;border:1.5px solid;border-radius:4px;padding:1px 8px;margin-right:6px}
+</style></head><body>
+<h1>CNC multi-head XYZ: PC software architecture (detailed)</h1>
+<div class="sub">Browser GUI ↔ local Python service (127.0.0.1 only) ↔ USB CDC ↔ RP2350. The PC does all path generation,
+speed/ramp planning and multi-axis coordination. The RP2350 executes timed segments, runs the closed loop and handles safety.
+<br><span class="legend"><span style="border-color:#1e40af">UI shell</span><span style="border-color:#4338ca">tabs</span><span style="border-color:#6d28d9">shared editors</span><span style="border-color:#166534">service</span><span style="border-color:#c2410c">real-time / motion</span><span style="border-color:#a16207">data</span><span style="border-color:#b91c1c">safety</span></span></div>
+
+<div class="layer ui"><h2>1. Browser: HTML / CSS / JS</h2>
+  <div class="row">
+    <div class="box"><b>Top bar</b>machine profile selector · head selector · USB connect / disconnect · connection + homed status</div>
+    <div class="box"><b>DRO</b>X Y Z in work + machine coords · commanded vs encoder · position error · queue fill</div>
+    <div class="box"><b>Jog panel</b>X± Y± Z± buttons + keyboard · step 0.01 / 0.1 / 1 / 10 mm or continuous · jog speed · Home all / per axis · Set work zero · Go to zero · Park</div>
+    <div class="box"><b>Run controls</b>Start · Pause · Resume · Stop · progress bar · time left · current line</div>
+    <div class="box safe"><b>Safety / fault banner</b>E-stop · enclosure open · limit hit (which) · position-error retries → fault · Clear fault</div>
+  </div>
+  <div class="row tab">
+    <div class="box"><b>Machine setup tab</b><ul>
+      <li>create / edit / copy / select profile (one per XYZ table)</li><li>work area X Y Z</li>
+      <li>encoder CPR, ball-screw pitch, motor steps/rev, microsteps</li><li>max feed + accel per axis</li>
+      <li>DIR invert, switch NC/NO</li><li>homing dir, speed, pull-off</li><li>error tolerance + retries</li>
+      <li>input test page: live switch / E-stop / enclosure states</li></ul></div>
+    <div class="box"><b>Heads tab</b><ul>
+      <li>create / select head: router / laser / pen</li><li>XY offset of head</li>
+      <li>Router: bit library (type, Ø, V-angle, flutes, feed, plunge, step-down)</li>
+      <li>Laser: max power, PWM freq, focus Z, min power</li><li>Pen: line width, Z touch / lift</li></ul></div>
+    <div class="box"><b>CNC tab</b><ul>
+      <li>import G-code / SVG / DXF / text</li><li>stock size, material zero, safe Z</li>
+      <li>operations per shape: profile in / out / on, pocket, engrave, V-carve</li>
+      <li>bit, depth, step-down, step-over, feed, plunge, holding tabs</li>
+      <li>2D/3D toolpath preview · export G-code</li><li>spindle ON/OFF only</li></ul></div>
+    <div class="box"><b>Laser tab</b><ul>
+      <li>import image / SVG / DXF / text / G-code</li><li>mode: follow lines, cross-hatch, parallel lines, dots, grayscale raster</li>
+      <li>power min/max (intensity), speed, passes, overscan</li><li>Frame: trace the outline with the laser off</li>
+      <li>blocked while enclosure open</li></ul></div>
+    <div class="box"><b>Writing / pen tab</b><ul>
+      <li>import text / image / SVG / DXF</li><li>mode: follow lines, cross-hatch, parallel lines, dots</li>
+      <li>page size, pen width</li><li>Z touch height set by jogging; lift height</li></ul></div>
+  </div>
+  <div class="row sh">
+    <div class="box"><b>Page / canvas editor</b>work area to scale · select, move, scale, rotate, mirror · layers · snap · undo/redo</div>
+    <div class="box"><b>Eraser</b>brush size · remove or restore regions of the page (applied to image and generated paths)</div>
+    <div class="box"><b>Text tool</b>font (system + TTF/OTF) · size · outline or fill · spacing · alignment</div>
+    <div class="box"><b>Real-size calibration</b>pick 2 points on image, enter real X distance; same for Y → mm/px X and Y</div>
+    <div class="box"><b>Image lab: separate window</b>hue · saturation · brightness · contrast · gamma · blur/sharpen · edge detect + threshold · colour count / posterize · invert · crop · live processed output</div>
+    <div class="box"><b>Output preview</b>generated paths over page · pen/laser simulation · travel moves · est. time + length</div>
+  </div>
+  <div style="font-size:12px;color:#555;margin-top:6px">Laser + Pen tabs use all shared editors. The CNC tab uses the canvas, text tool and preview.</div>
+</div>
+
+<div class="arrow"><span>▲▼ HTTP (files, profiles, jobs) + WebSocket (live status, jog, run events), bound to 127.0.0.1</span></div>
+
+<div class="layer be"><h2>2. PC local service: Python proposed</h2>
+  <div class="row">
+    <div class="box"><b>API layer</b>REST: profiles, heads, jobs, upload · WebSocket: status 20–50 Hz, jog, run control, faults</div>
+    <div class="box data"><b>Data store (JSON)</b>machines/*.json · heads/*.json (incl. bit library) · jobs/*.json (project, layers, settings) · exports *.nc / *.gcode</div>
+    <div class="box"><b>Machine state</b>connected · homed per axis · positions · inputs · faults · job progress → WebSocket</div>
+    <div class="box"><b>Simulator</b>virtual RP2350 so the GUI and planner can be tested without hardware</div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div class="grp"><h3>Importers</h3>
+      <div class="box"><b>G-code parser</b>G0/1/2/3, G17, G20/21, G90/91, M3/M5, S, F</div>
+      <div class="box" style="margin-top:6px"><b>SVG parser</b>paths, shapes, transforms, curves → polylines</div>
+      <div class="box" style="margin-top:6px"><b>DXF parser</b>LINE, ARC, CIRCLE, LWPOLYLINE, SPLINE</div>
+      <div class="box" style="margin-top:6px"><b>Text → paths</b>glyph outlines; fill = hatch</div>
+      <div class="box" style="margin-top:6px"><b>Image loader</b>PNG/JPG/BMP + Image lab settings + calibration</div>
+    </div>
+    <div class="hz">➜</div>
+    <div class="grp"><h3>Path generation</h3>
+      <div class="box"><b>Follow lines</b>edge / centreline trace → polylines</div>
+      <div class="box" style="margin-top:6px"><b>Cross-hatch</b>layers of hatch by darkness, angle, spacing</div>
+      <div class="box" style="margin-top:6px"><b>Parallel lines</b>scanlines; spacing / wave by darkness</div>
+      <div class="box" style="margin-top:6px"><b>Dots / stipple</b>weighted point distribution</div>
+      <div class="box" style="margin-top:6px"><b>Grayscale raster</b>laser: pixel → power per scanline</div>
+      <div class="box" style="margin-top:6px"><b>CAM (CNC)</b>polygon offsets: profile, pocket, engrave, V-carve, multi-pass depth, tabs, lead-in</div>
+    </div>
+    <div class="hz">➜</div>
+    <div class="grp"><h3>Job build</h3>
+      <div class="box"><b>Path optimizer</b>join, simplify, drop tiny segments, order to cut travel (nearest neighbour + 2-opt)</div>
+      <div class="box" style="margin-top:6px"><b>Job compiler</b>unified toolpath: moves + head actions<ul>
+        <li>pen: Z touch / lift</li><li>laser: S power (intensity)</li><li>router: spindle ON/OFF + Z depth</li></ul>applies head offset + work zero. G-code imports go straight here.</div>
+      <div class="box" style="margin-top:6px"><b>G-code export</b>save job as .nc / .gcode</div>
+      <div class="box safe" style="margin-top:6px"><b>Pre-flight checks</b>soft limits vs work area · head type matches tab · machine homed · enclosure closed (laser)</div>
+    </div>
+    <div class="hz">➜</div>
+    <div class="grp rt"><h3>Motion planner (PC does all speed / ramp / multi-axis)</h3>
+      <div class="box"><b>Units → steps</b>steps/mm = steps/rev × microsteps ÷ ball-screw pitch (per machine). Encoder counts per step sent to RP2350.</div>
+      <div class="box" style="margin-top:6px"><b>Look-ahead planner</b>junction-deviation corner speed · trapezoid / S-curve accel · per-axis feed + accel limits · coordinated XYZ moves</div>
+      <div class="box" style="margin-top:6px"><b>Laser power vs speed</b>scale power with actual speed during accel/decel, so the burn stays even</div>
+      <div class="box" style="margin-top:6px"><b>Segmenter</b>fixed 1 ms time slices → steps X/Y/Z + laser power + spindle flag</div>
+      <div class="box" style="margin-top:6px"><b>Jog generator</b>short ramped segments + keep-alive while a jog button is held</div>
+    </div>
+    <div class="hz">➜</div>
+    <div class="grp rt"><h3>Transport</h3>
+      <div class="box"><b>Streamer</b>sequence numbers · credit flow control against the RP2350 queue · resend on NAK · pause / resume / abort</div>
+      <div class="box" style="margin-top:6px"><b>USB CDC link</b>pyserial + reader thread · HELLO + config push on connect · status in → Machine state</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow"><span>▲▼ USB 2.0 FS, CDC serial: SEGMENT / JOG / SEEK / SET_CONFIG / PAUSE / ABORT / CLEAR_FAULT ⇅ STATUS / ACK / FAULT</span></div>
+
+<div class="layer fw"><h2>3. RP2350 firmware (see 2_firmware.png)</h2>
+  <div class="row">
+    <div class="box rt"><b>Segment queue</b>buffers several hundred ms of motion</div>
+    <div class="box rt"><b>Step generation</b>PIO STEP/DIR, DDA per segment</div>
+    <div class="box rt"><b>Closed loop</b>encoder vs commanded → correct, retry, then fault</div>
+    <div class="box safe"><b>Safety</b>E-stop, 6 limits, enclosure → laser/spindle off locally</div>
+    <div class="box rt"><b>SEEK</b>move to switch, stop, latch pos (PC sequences homing Z→Y→X)</div>
+  </div>
+</div>
+</body></html>

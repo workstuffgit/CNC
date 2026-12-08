@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CNC Studio: layout mockup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="logo">CNC <span>Studio</span></div>
+  <div class="tb-group">
+    <label>Machine</label>
+    <select id="machineSel">
+      <option>Bench router: 600 × 400 × 120</option>
+      <option>Small laser table: 400 × 400 × 60</option>
+    </select>
+  </div>
+  <div class="tb-group">
+    <label>Head</label>
+    <select id="headSel">
+      <option value="router">Router: Makita RT0701</option>
+      <option value="laser">Laser: 10 W diode</option>
+      <option value="pen">Pen: 0.5 mm fineliner</option>
+    </select>
+  </div>
+  <div class="spacer"></div>
+  <div class="tb-group">
+    <select id="portSel" style="min-width:170px">
+      <option>COM5: RP2350 CNC (fw 0.1.0)</option>
+      <option>Simulator (virtual RP2350)</option>
+    </select>
+    <button class="btn primary" id="connectBtn">Disconnect</button>
+  </div>
+  <span class="pill ok" id="pillUsb"><i></i>USB connected</span>
+  <span class="pill warn" id="pillHomed"><i></i>Not homed</span>
+  <span class="pill ok" id="pillEncl"><i></i>Enclosure closed</span>
+  <span class="estop" id="estopPill">E-STOP OK</span>
+</header>
+
+<!-- ================= BANNER (fault / warning) ================= -->
+<div class="banner" id="banner">
+  <span class="msg" id="bannerMsg"></span>
+  <button class="btn sm" id="bannerClear">Clear fault</button>
+  <button class="btn sm" id="bannerClose">✕</button>
+</div>
+
+<!-- ================= TABS ================= -->
+<nav class="tabs" id="tabs">
+  <div class="tab" data-tab="machine">⚙ Machine</div>
+  <div class="tab-sep"></div>
+  <div class="tab" data-tab="cnc"><span class="dot" style="background:var(--router)"></span>CNC</div>
+  <div class="tab" data-tab="laser"><span class="dot" style="background:var(--laser)"></span>Laser</div>
+  <div class="tab" data-tab="pen"><span class="dot" style="background:var(--pen)"></span>Writing (pen)</div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<main id="main">
+  <section class="view" id="view-machine"></section>
+  <section class="view" id="view-cnc"></section>
+  <section class="view" id="view-laser"></section>
+  <section class="view" id="view-pen"></section>
+  <aside class="right" id="machinePanel"></aside>
+</main>
+
+<!-- ================= LOG + STATUS BAR ================= -->
+<div class="log" id="log"></div>
+<footer class="statusbar">
+  <span>State <b id="sbState">IDLE</b></span>
+  <span>Queue <b>0 / 1024</b></span>
+  <span>Link <b>STATUS 50 Hz · 0 NAK</b></span>
+  <span>Cursor <b id="sbCursor">X –  Y –</b></span>
+  <span>Est. job <b id="sbEst">–</b></span>
+  <span class="spacer"></span>
+  <label>Preview state
+    <select id="demoSel">
+      <option value="normal">Normal</option>
+      <option value="running">Running job</option>
+      <option value="fault">Fault: follow error</option>
+      <option value="encl">Enclosure open</option>
+      <option value="estop">E-stop pressed</option>
+      <option value="disc">Disconnected</option>
+    </select>
+  </label>
+  <button class="btn sm" id="logBtn">Log ▴</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

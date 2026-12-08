@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Image lab: CNC Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lab">
+<header class="topbar">
+  <div class="logo">Image <span>lab</span></div>
+  <label class="btn">Load image…<input type="file" id="file" accept="image/*" hidden></label>
+  <button class="btn" id="reset">Reset sliders</button>
+  <button class="btn" id="hold" title="Hold to see the original">Hold: show original</button>
+  <span class="spacer"></span>
+  <span class="hint" id="info"></span>
+  <button class="btn primary" id="apply">Apply to job</button>
+  <button class="btn" onclick="window.close()">Close</button>
+</header>
+<div class="lab-main">
+  <div class="left" id="ctl"></div>
+  <div class="lab-canvases">
+    <div class="lab-big"><canvas id="out"></canvas></div>
+    <div class="lab-strip">
+      <div><canvas id="orig"></canvas><div class="hint">Original</div></div>
+      <div><canvas id="hist" width="256" height="90"></canvas><div class="hint">Luminance histogram (output)</div></div>
+      <span class="spacer"></span>
+      <div class="hint" style="max-width:360px">This window holds the <b>processed output</b>. "Apply to job" sends it to the Laser or Pen tab
+        that opened it, where the drawing mode turns it into paths.</div>
+    </div>
+  </div>
+</div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const S = {}; // slider values
+const defs = [
+  ['Colour', [['hue', 'Hue', -180, 180, 0, '°'], ['sat', 'Saturation', 0, 300, 100, '%'], ['bri', 'Brightness', 0, 200, 100, '%'], ['con', 'Contrast', 0, 300, 100, '%'], ['gam', 'Gamma', .2, 3, 1, '', .05]]],
+  ['Detail', [['blur', 'Blur', 0, 10, 0, ' px', .5], ['sharp', 'Sharpen', 0, 200, 0, '%']]],
+  ['Tone', [['gray', 'Grayscale', 0, 1, 1, '', 1, 'chk'], ['inv', 'Invert', 0, 1, 0, '', 1, 'chk'], ['post', 'Posterize (colours)', 2, 16, 16, '', 1], ['thr_on', 'Black / white threshold', 0, 1, 0, '', 1, 'chk'], ['thr', 'Threshold level', 0, 255, 128, '']]],
+  ['Edges', [['edge', 'Edge detect', 0, 1, 0, '', 1, 'chk'], ['edgeS', 'Edge strength', 10, 400, 100, '%'], ['edgeT', 'Edge threshold', 0, 255, 40, '']]],
+  ['Size', [['px', 'Working width', 100, 900, 600, ' px', 10]]],
+];
+$('#ctl').innerHTML = defs.map(([title, rows]) => `<details class="sec" open><summary>${title}</summary><div class="secb">${rows.map(([k, l, mn, mx, v, u, st = 1, type]) => {
+  S[k] = v;
+  return type === 'chk' ? `<label class="chk"><input type="checkbox" data-k="${k}"${v ? ' checked' : ''}>${l}</label>`
+    : `<div class="row sl"><label>${l}</label><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output>${v}${u}</output></div>`;
+}).join('')}</div></details>`).join('') + `
+  <details class="sec" open><summary>Crop &amp; orient</summary><div class="secb"><div class="btnrow fill">
+    <button class="btn" id="rot">Rotate 90°</button><button class="btn" id="mir">Mirror</button><button class="btn" id="crop">Crop…</button></div>
+    <div class="hint">Crop: drag a box on the output (not wired yet).</div></div></details>`;
+const DEF = { ...S };
+document.addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  S[k] = e.target.type === 'checkbox' ? +e.target.checked : +e.target.value;
+  const o = e.target.nextElementSibling; if (o && o.tagName === 'OUTPUT') o.textContent = e.target.value + (o.textContent.replace(/^[-\d.]+/, ''));
+  schedule();
+});
+$('#reset').onclick = () => { Object.assign(S, DEF); document.querySelectorAll('[data-k]').forEach(i => { if (i.type === 'checkbox') i.checked = !!S[i.dataset.k]; else { i.value = S[i.dataset.k]; i.dispatchEvent(new Event('input', { bubbles: true })); } }); schedule(); };
+
+/* source image: a generated test scene until the user loads a photo */
+let src = document.createElement('canvas'); let rot = 0, mir = false;
+(function testImage() {
+  src.width = 800; src.height = 600; const c = src.getContext('2d');
+  const g = c.createLinearGradient(0, 0, 0, 600); g.addColorStop(0, '#5aa0e6'); g.addColorStop(.6, '#cde3f5'); g.addColorStop(.61, '#6aa84f'); g.addColorStop(1, '#2f5d1f');
+  c.fillStyle = g; c.fillRect(0, 0, 800, 600);
+  c.fillStyle = '#ffd54a'; c.beginPath(); c.arc(640, 110, 60, 0, 7); c.fill();
+  c.fillStyle = '#3d7a2a'; c.beginPath(); c.moveTo(0, 380); c.quadraticCurveTo(200, 250, 420, 370); c.quadraticCurveTo(600, 300, 800, 360); c.lineTo(800, 600); c.lineTo(0, 600); c.fill();
+  c.fillStyle = '#b5523b'; c.fillRect(250, 330, 200, 150); c.fillStyle = '#7a2e22'; c.beginPath(); c.moveTo(230, 335); c.lineTo(350, 240); c.lineTo(470, 335); c.fill();
+  c.fillStyle = '#4b2e1e'; c.fillRect(330, 400, 45, 80); c.fillStyle = '#e8f1fb'; c.fillRect(270, 360, 40, 35); c.fillRect(395, 360, 40, 35);
+  c.fillStyle = '#fff'; c.font = 'bold 44px Georgia'; c.fillText('Test image', 40, 70);
+})();
+$('#file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => { src = document.createElement('canvas'); src.width = img.width; src.height = img.height; src.getContext('2d').drawImage(img, 0, 0); schedule(); };
+  img.src = URL.createObjectURL(f);
+};
+$('#rot').onclick = () => { rot = (rot + 90) % 360; schedule(); };
+$('#mir').onclick = () => { mir = !mir; schedule(); };
+let holding = false;
+$('#hold').onmousedown = () => { holding = true; render(); }; $('#hold').onmouseup = $('#hold').onmouseleave = () => { if (holding) { holding = false; render(); } };
+$('#apply').onclick = () => { window.opener?.postMessage({ type: 'imagelab-apply', settings: S, rot, mir }, '*'); $('#info').textContent = 'Sent to job (demo: not wired yet)'; };
+
+let pending = 0; function schedule() { cancelAnimationFrame(pending); pending = requestAnimationFrame(render); }
+function render() {
+  const sw = rot % 180 ? src.height : src.width, sh = rot % 180 ? src.width : src.height;
+  const W = Math.round(S.px), H = Math.round(W * sh / sw);
+  const out = $('#out'); out.width = W; out.height = H; const c = out.getContext('2d');
+  c.save(); c.translate(W / 2, H / 2); c.rotate(rot * Math.PI / 180); if (mir) c.scale(-1, 1);
+  const dw = rot % 180 ? H : W, dh = rot % 180 ? W : H;
+  if (!holding) c.filter = `hue-rotate(${S.hue}deg) saturate(${S.sat}%) brightness(${S.bri}%) contrast(${S.con}%) blur(${S.blur}px)`;
+  c.drawImage(src, -dw / 2, -dh / 2, dw, dh); c.restore();
+  // original thumbnail
+  const o = $('#orig'); o.height = 90; o.width = Math.round(90 * src.width / src.height); o.getContext('2d').drawImage(src, 0, 0, o.width, o.height);
+  if (holding) { $('#info').textContent = 'Original'; return; }
+  const im = c.getImageData(0, 0, W, H), d = im.data, n = W * H;
+  const lut = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) lut[i] = 255 * Math.pow(i / 255, 1 / S.gam);
+  for (let p = 0; p < d.length; p += 4) { d[p] = lut[d[p]]; d[p + 1] = lut[d[p + 1]]; d[p + 2] = lut[d[p + 2]]; }
+  if (S.sharp > 0) { // unsharp-style 3x3 sharpen
+    const a = S.sharp / 100, s = new Uint8ClampedArray(d);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) for (let ch = 0; ch < 3; ch++) {
+      const i = (y * W + x) * 4 + ch;
+      d[i] = s[i] + a * (4 * s[i] - s[i - 4] - s[i + 4] - s[i - W * 4] - s[i + W * 4]);
+    }
+  }
+  if (S.gray || S.edge || S.thr_on) for (let p = 0; p < d.length; p += 4) { const l = .299 * d[p] + .587 * d[p + 1] + .114 * d[p + 2]; d[p] = d[p + 1] = d[p + 2] = l; }
+  if (S.edge) {
+    const L = new Float32Array(n); for (let i = 0; i < n; i++) L[i] = d[i * 4];
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      const gx = -L[i - W - 1] - 2 * L[i - 1] - L[i + W - 1] + L[i - W + 1] + 2 * L[i + 1] + L[i + W + 1];
+      const gy = -L[i - W - 1] - 2 * L[i - W] - L[i - W + 1] + L[i + W - 1] + 2 * L[i + W] + L[i + W + 1];
+      let m = Math.hypot(gx, gy) * S.edgeS / 400; m = m < S.edgeT ? 0 : m;
+      d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = 255 - m;
+    }
+  }
+  if (S.post < 16) { const q = 255 / (S.post - 1); for (let p = 0; p < d.length; p += 4) for (let ch = 0; ch < 3; ch++) d[p + ch] = Math.round(d[p + ch] / q) * q; }
+  if (S.thr_on) for (let p = 0; p < d.length; p += 4) d[p] = d[p + 1] = d[p + 2] = d[p] >= S.thr ? 255 : 0;
+  if (S.inv) for (let p = 0; p < d.length; p += 4) { d[p] = 255 - d[p]; d[p + 1] = 255 - d[p + 1]; d[p + 2] = 255 - d[p + 2]; }
+  c.putImageData(im, 0, 0);
+  // histogram
+  const h = new Uint32Array(256); for (let p = 0; p < d.length; p += 4) h[Math.round(.299 * d[p] + .587 * d[p + 1] + .114 * d[p + 2])]++;
+  const hc = $('#hist').getContext('2d'), mx = Math.max(...h); hc.fillStyle = '#0f1318'; hc.fillRect(0, 0, 256, 90); hc.fillStyle = '#60a5fa';
+  for (let i = 0; i < 256; i++) { const v = h[i] / mx * 86; hc.fillRect(i, 90 - v, 1, v); }
+  $('#info').textContent = `${W} × ${H} px output`;
+}
+render();
+</script>
+</body>
+</html>

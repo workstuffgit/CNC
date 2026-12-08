@@ -1,0 +1,85 @@
+flowchart LR
+  classDef pc fill:#dbeafe,stroke:#1e40af,color:#000
+  classDef mcu fill:#dcfce7,stroke:#166534,color:#000
+  classDef ext fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:5 4,color:#000
+  classDef safe fill:#fee2e2,stroke:#b91c1c,color:#000
+  classDef sense fill:#fef9c3,stroke:#a16207,color:#000
+  classDef head fill:#ede9fe,stroke:#6d28d9,color:#000
+
+  PC["PC<br/>browser GUI + local service"]:::pc
+  PC <-->|"USB 2.0 FS<br/>CDC serial"| USB
+
+  subgraph BOARD["Controller board (our design)"]
+    direction TB
+    subgraph PICO["RP2350 (Pico 2)"]
+      direction TB
+      USB["USB device<br/>(native port)"]:::mcu
+      CPU["Cortex-M33 x2<br/>core0: comms / supervisor<br/>core1: motion"]:::mcu
+      PIOA["PIO0<br/>step/dir pulse SMs x3"]:::mcu
+      PIOB["PIO1<br/>quadrature decoder SMs x3"]:::mcu
+      GPIN["GPIO inputs + IRQ<br/>6 limits, E-stop, enclosure"]:::mcu
+      PWM["PWM slice<br/>laser power"]:::mcu
+      GPO["GPIO out<br/>driver EN, spindle, laser EN"]:::mcu
+      USB --- CPU
+      CPU --- PIOA
+      CPU --- PIOB
+      CPU --- GPIN
+      CPU --- PWM
+      CPU --- GPO
+    end
+    BUF["3.3 V to 5 V buffer<br/>74HCT245<br/>STEP/DIR/EN"]:::mcu
+    SWIF["Switch input conditioning<br/>pull-up, RC debounce<br/>(opto-isolation optional)"]:::sense
+    GATE["Hardware laser gate<br/>laser EN = MCU_EN AND E-stop OK<br/>AND enclosure closed"]:::safe
+    SPDRV["Spindle output stage<br/>MOSFET / opto → relay or SSR<br/>ON/OFF only"]:::head
+    PIOA --> BUF
+    SWIF --> GPIN
+    PWM --> GATE
+    GPO --> GATE
+    GPO --> SPDRV
+    GPO --> BUF
+  end
+
+  subgraph AXES["Axes X, Y, Z (each)"]
+    direction TB
+    DRV["Stepper driver<br/>(external, not our design)<br/>STEP / DIR / EN"]:::ext
+    MOT["Stepper motor"]:::ext
+    SCREW["Ball screw<br/>pitch = user setting"]:::ext
+    ENC["Rotary encoder<br/>quadrature A/B<br/>CPR = user setting"]:::sense
+    DRV --> MOT --> SCREW
+    MOT -.shaft.- ENC
+  end
+  BUF -->|"STEP, DIR x3<br/>EN shared"| DRV
+  ENC -->|"A/B x3, 3.3 V direct<br/>pull-ups only"| PIOB
+
+  subgraph SAFETY["Switches"]
+    direction TB
+    LIM["Limit switches x6<br/>X-min X-max<br/>Y-min Y-max<br/>Z-min Z-max<br/>(NC preferred)"]:::sense
+    ESTOP["E-stop<br/>(NC, latching)"]:::safe
+    ENCL["Laser enclosure switch<br/>(NC)"]:::safe
+  end
+  LIM --> SWIF
+  ESTOP --> SWIF
+  ENCL --> SWIF
+  ESTOP -.->|"redundant"| GATE
+  ENCL -.->|"redundant"| GATE
+
+  subgraph HEADS["Heads (one fitted at a time)"]
+    direction TB
+    ROUTER["Wood router / spindle<br/>bits: user tool library"]:::head
+    LASER["Diode laser module<br/>TTL/PWM power + enable"]:::head
+    PEN["Pen holder<br/>up/down = Z stepper<br/>(no extra I/O)"]:::head
+  end
+  SPDRV --> ROUTER
+  GATE -->|"PWM + EN"| LASER
+  MOT -.Z axis.- PEN
+
+  subgraph PWR["Power"]
+    direction TB
+    P5["5 V logic<br/>(USB or own supply)"]
+    PMOT["Motor supply<br/>e.g. 24-48 V → drivers"]
+    PHEAD["Head supplies<br/>spindle mains/DC, laser 12-24 V"]
+  end
+  P5 -.-> BOARD
+  PMOT -.-> DRV
+  PHEAD -.-> ROUTER
+  PHEAD -.-> LASER

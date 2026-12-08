@@ -1,0 +1,121 @@
+flowchart TB
+  classDef setup fill:#dbeafe,stroke:#1e40af,color:#000
+  classDef cnc fill:#ffedd5,stroke:#c2410c,color:#000
+  classDef las fill:#fee2e2,stroke:#b91c1c,color:#000
+  classDef pen fill:#dcfce7,stroke:#166534,color:#000
+  classDef dec fill:#fef9c3,stroke:#a16207,color:#000
+  classDef err fill:#f3f4f6,stroke:#6b7280,color:#000
+
+  START(["Start program<br/>open GUI in browser"]):::setup
+
+  subgraph S1["A. Machine setup: once per XYZ table"]
+    direction TB
+    A1["Machine tab: create or select<br/>machine profile"]:::setup
+    A2["Enter work area X/Y/Z,<br/>encoder CPR, ball-screw pitch,<br/>motor steps/rev, microsteps"]:::setup
+    A3["Enter max feed + accel per axis,<br/>DIR invert, homing direction / speed,<br/>switch type NC/NO,<br/>error tolerance + retries"]:::setup
+    A4["Save profile"]:::setup
+    A1 --> A2 --> A3 --> A4
+  end
+
+  subgraph S2["B. Head setup: once per head"]
+    direction TB
+    B1["Heads tab: create head<br/>type router / laser / pen"]:::setup
+    B2["Router: add bits to library<br/>Laser: max power, PWM freq, focus Z<br/>Pen: line width"]:::setup
+    B3["Set XY offset of head"]:::setup
+    B1 --> B2 --> B3
+  end
+
+  subgraph S3["C. Every session"]
+    direction TB
+    C1["Select machine profile"]:::setup
+    C2["Connect USB<br/>config pushed to RP2350"]:::setup
+    C3{"E-stop released?<br/>all inputs OK?"}:::dec
+    C4["Enable drivers"]:::setup
+    C5["Home: PC runs SEEK Z → Y → X<br/>(back off, slow re-seek)<br/>or user jogs to home + Set home"]:::setup
+    C6["Fit head physically +<br/>select it in top bar"]:::setup
+    C7{"Which tab?"}:::dec
+    C1 --> C2 --> C3
+    C3 -->|"no: fix, retry"| C3
+    C3 -->|"yes"| C4 --> C5 --> C6 --> C7
+  end
+
+  START -->|"first time"| S1
+  S1 --> S2
+  S2 --> S3
+  START -->|"already set up"| S3
+
+  subgraph CN["CNC tab: wood routing / engraving"]
+    direction TB
+    N1["Load G-code<br/>or SVG / DXF / text"]:::cnc
+    N2{"G-code?"}:::dec
+    N3["Place / scale design on stock,<br/>set stock size + safe Z"]:::cnc
+    N4["Choose operation per shape:<br/>profile, pocket, engrave, V-carve"]:::cnc
+    N5["Pick bit, depth, step-down,<br/>step-over, feed, plunge, tabs"]:::cnc
+    N6["Generate toolpath"]:::cnc
+    N7["Preview 2D/3D, check time<br/>+ soft limits"]:::cnc
+    N8["Clamp stock, fit bit"]:::cnc
+    N9["Jog to XY origin → Set work zero X/Y"]:::cnc
+    N10["Jog Z to touch stock → Set Z zero"]:::cnc
+    N11["Start: spindle ON,<br/>run job, monitor DRO"]:::cnc
+    N12["Done: spindle OFF,<br/>Z to safe, park"]:::cnc
+    N1 --> N2
+    N2 -->|"yes"| N7
+    N2 -->|"no"| N3 --> N4 --> N5 --> N6 --> N7
+    N7 --> N8 --> N9 --> N10 --> N11 --> N12
+  end
+
+  subgraph LA["Laser tab"]
+    direction TB
+    L1["Load image / SVG / DXF /<br/>text: font, size, outline/fill / G-code"]:::las
+    L2["Image lab window:<br/>hue, saturation, contrast,<br/>edges, colours → live output"]:::las
+    L3["Calibrate: pick 2 points,<br/>enter real X / Y distance"]:::las
+    L4["Arrange on page: scale, move,<br/>rotate, eraser"]:::las
+    L5["Mode: follow lines / cross-hatch /<br/>parallel lines / dots / raster"]:::las
+    L6["Power min/max, speed, passes"]:::las
+    L7["Generate + preview"]:::las
+    L8["Place material, jog Z to focus"]:::las
+    L9["Jog to origin → Set work zero"]:::las
+    L10["Frame: trace outline,<br/>laser off"]:::las
+    L11{"Enclosure closed?"}:::dec
+    L12["Start: run job,<br/>laser power per segment"]:::las
+    L13["Done: laser OFF, park"]:::las
+    L1 --> L2 --> L3 --> L4 --> L5 --> L6 --> L7 --> L8 --> L9 --> L10 --> L11
+    L11 -->|"no: close it"| L11
+    L11 -->|"yes"| L12 --> L13
+  end
+
+  subgraph PE["Writing / pen tab"]
+    direction TB
+    P1["Load text: font, size,<br/>outline / fill, or image / SVG / DXF"]:::pen
+    P2["Image lab window:<br/>hue, saturation, edges,<br/>colours → live output"]:::pen
+    P3["Calibrate: pick 2 points,<br/>enter real X / Y distance"]:::pen
+    P4["Arrange on page: scale, move,<br/>eraser add / remove parts"]:::pen
+    P5["Mode: follow lines / cross-hatch /<br/>parallel lines / dots"]:::pen
+    P6["Generate + preview"]:::pen
+    P7["Fix paper, fit pen"]:::pen
+    P8["Jog Z down to touch paper<br/>→ save touch Z, set lift height"]:::pen
+    P9["Jog to origin → Set work zero"]:::pen
+    P10["Plot: Z down = draw,<br/>Z up = travel"]:::pen
+    P11["Done: pen up, park"]:::pen
+    P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8 --> P9 --> P10 --> P11
+  end
+
+  C7 -->|"CNC"| N1
+  C7 -->|"Laser"| L1
+  C7 -->|"Pen"| P1
+
+  subgraph ER["During any run"]
+    direction TB
+    E1{"Position error<br/>> tolerance?"}:::dec
+    E2["RP2350 corrects,<br/>retries N times"]:::err
+    E3["Fault stop: motion stops,<br/>laser + spindle off, banner"]:::err
+    E4["E-stop / limit / enclosure open<br/>→ immediate stop, laser off"]:::err
+    E5["User fixes cause → Clear fault<br/>→ re-home → re-run or resume"]:::err
+    E1 -->|"yes"| E2
+    E2 -->|"recovered"| E1
+    E2 -->|"failed"| E3 --> E5
+    E4 --> E5
+  end
+  N11 -.-> ER
+  L12 -.-> ER
+  P10 -.-> ER

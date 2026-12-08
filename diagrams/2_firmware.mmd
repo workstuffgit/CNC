@@ -1,0 +1,88 @@
+flowchart TB
+  classDef io fill:#dcfce7,stroke:#166534,color:#000
+  classDef c0 fill:#dbeafe,stroke:#1e40af,color:#000
+  classDef c1 fill:#e0f2fe,stroke:#0369a1,color:#000
+  classDef safe fill:#fee2e2,stroke:#b91c1c,color:#000
+  classDef data fill:#fef9c3,stroke:#a16207,color:#000
+
+  HOSTPC(["PC over USB CDC"]):::io
+
+  subgraph CORE0["Core 0: communications + supervision"]
+    direction TB
+    TUSB["TinyUSB CDC driver<br/>RX/TX FIFOs"]:::c0
+    FRAME["Framing + CRC check<br/>sequence numbers, ACK/NAK"]:::c0
+    DISP["Command dispatcher"]:::c0
+    CFG["Config store<br/>enc counts per step (from PC),<br/>switch polarity, seek params,<br/>correction tolerance + retries,<br/>laser PWM freq, watchdog timeouts"]:::data
+    HOME["SEEK primitive (for PC-run homing)<br/>move axis until its switch trips,<br/>stop, latch position, no fault"]:::c0
+    JOGW["Jog / comms watchdog<br/>no keep-alive → controlled stop,<br/>laser off"]:::safe
+    REP["Status reporter ~50 Hz<br/>encoder pos, commanded pos,<br/>queue fill, inputs, head state,<br/>faults, events"]:::c0
+    TUSB --> FRAME --> DISP
+    DISP -->|"SET_CONFIG"| CFG
+    DISP -->|"SEEK axis, dir, speed"| HOME
+    DISP -->|"KEEPALIVE / JOG"| JOGW
+    REP --> FRAME
+  end
+  HOSTPC <--> TUSB
+
+  subgraph CMDS["Command set (PC → RP2350)"]
+    direction LR
+    K1["HELLO / VERSION"]
+    K2["SET_CONFIG"]
+    K3["SLICES (1 ms each)<br/>first id + up to 40 ×<br/>steps X/Y/Z, laser power,<br/>spindle/laser/end flags"]
+    K4["SEEK / JOG"]
+    K5["ENABLE drivers"]
+    K6["START / HOLD / RESUME /<br/>ABORT / RATE"]
+    K7["SET_POS"]
+    K8["CLEAR_FAULT"]
+  end
+  DISP -.parses.-> CMDS
+
+  QUEUE[["Segment ring buffer<br/>1024 x 1 ms slices (~1 s)<br/>credit-based flow control"]]:::data
+  DISP -->|"SEGMENT"| QUEUE
+
+  subgraph CORE1["Core 1: real-time motion"]
+    direction TB
+    EXEC["Segment executor<br/>takes next segment at boundary,<br/>applies laser power + spindle flag<br/>at segment start"]:::c1
+    DDA["Step distribution (DDA/Bresenham)<br/>spreads N steps evenly over<br/>segment duration, per axis"]:::c1
+    CL["Closed-loop checker<br/>expected encoder = commanded steps x ratio<br/>error = expected - measured"]:::c1
+    CORR["Correction<br/>|err| > tol: inject correction steps,<br/>retry up to N times / T ms"]:::c1
+    FAULT["FAULT<br/>stop motion, flush queue,<br/>laser + spindle off,<br/>report axis + error"]:::safe
+    EXEC --> DDA
+    CL --> CORR
+    CORR -->|"recovered"| EXEC
+    CORR -->|"retries exhausted"| FAULT
+  end
+  QUEUE --> EXEC
+  HOME -->|"seek moves"| EXEC
+
+  subgraph PIO["PIO blocks"]
+    direction LR
+    PSTEP["PIO0 SM0-2<br/>STEP pulse + DIR setup timing"]:::io
+    PQUAD["PIO1 SM0-2<br/>x4 quadrature decode → count"]:::io
+  end
+  DDA --> PSTEP
+  PQUAD --> CL
+  PQUAD --> REP
+
+  subgraph SAFE["Safety supervisor (highest IRQ priority)"]
+    direction TB
+    INS["GPIO IRQ + periodic poll<br/>E-stop, enclosure, 6 limits"]:::safe
+    ACT1["E-stop: laser PWM = 0 + EN off,<br/>spindle off, drivers disabled,<br/>queue flushed, latched until CLEAR"]:::safe
+    ACT2["Enclosure open: laser off at once,<br/>laser-on refused while open,<br/>job paused"]:::safe
+    ACT3["Limit hit (not during SEEK):<br/>stop all axes, laser/spindle off,<br/>fault 'limit X-max' etc."]:::safe
+    INS --> ACT1
+    INS --> ACT2
+    INS --> ACT3
+  end
+  ACT1 --> FAULT
+  ACT3 --> FAULT
+  INS -->|"switch edge during SEEK"| HOME
+  JOGW --> FAULT
+
+  OUTS["Outputs<br/>laser PWM + EN, spindle GPIO,<br/>driver EN"]:::io
+  EXEC --> OUTS
+  FAULT --> OUTS
+  ACT2 --> OUTS
+  FAULT --> REP
+
+  HWWD["Hardware watchdog<br/>firmware hang → reset,<br/>outputs default OFF"]:::safe
