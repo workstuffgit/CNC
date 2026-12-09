@@ -116,5 +116,20 @@ take a Chrome `--headless=new --screenshot` at window size 1880x1400, scale 1.5.
      (deepest where dark/light, depth curve, flatten, ball-nose finish, optional roughing). New Cut depth section
      per operation: start depth, cut depth (box + slider), = stock / Through +0.5 / From current Z, depth per pass,
      equal passes, pass read-out, spoilboard warning and a side-view sketch. Each operation keeps its own depth.
+   - Image lab round (done 2026-12-08, user picked "better processing"): levels (in/out black+white, gamma, Auto
+     levels) + a draggable monotone curve over the histogram; CLAHE local contrast; median denoise (sliding
+     histogram); background removal (border colour, tolerance, edge-connected flood, soft edge → white); edges
+     Off/Sobel/Canny with line thickness; output Photo/Threshold/Dither (Floyd-Steinberg, Atkinson, JJN, Bayer;
+     grey levels, serpentine). Per-slider reset, input vs output histogram, timing read-out.
+     Default image = gui/example-img.js (data URL made from ../example.jpg, EXIF removed). A data URL because
+     file:// images lock the canvas against getImageData. Both files are gitignored (private photo); the lab
+     falls back to a generated test scene. Eraser added: brush Off/Exclude/Include/Wipe, size, softness, show-marks tint, undo (Ctrl+Z, 30 strokes),
+     clear all. Marks live on a canvas over the SOURCE image (max 1600 px), so resize/rotate/mirror keep them aligned.
+     Exclude → white (nothing cut/drawn); Include protects from background removal and cancels Exclude. Both are
+     applied last, after Invert. "Apply to job" also sends the marks (PNG data URL).
+     Side-by-side view: Input pane (original, same scale/rotation, marks tinted) next to the Output pane; marks can
+     be painted on either. "Side by side" header button toggles output-only. The old Original thumbnail is gone.
+     User rule: marks are highlighted ONLY on the Input pane. The Output shows only the traces/result (excluded = plain white, no tint).
+     Not done yet: link to the job, crop tool, presets, zoom.
 4. Then build in this order: firmware skeleton + simulator → PC service + planner → GUI shell + Machine/Heads tabs →
    Pen tab → Laser tab → CNC tab.

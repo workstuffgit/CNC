@@ -7,3 +7,4 @@ __pycache__/
 build/
 .claude/settings.local.json
 .env
+gui/example-img.js
