@@ -16,6 +16,7 @@ streams 1 ms time slices over USB. The GUI is a browser page served by a local P
 | USB protocol | Draft v0.1: `PROTOCOL.md` (COBS frames, 1 ms SLICES, credits, SEEK, faults). A few design choices aren't confirmed yet, see `NOTES.md` "Next steps" |
 | Pico 2 pin map | Draft v0.1: `PINMAP.md` (all 26 GPIOs used, laser gate, RP2350-E9 pull-down gotcha) |
 | GUI | **Layout mockup** in `gui/`: static, demo data, no backend. The user is reviewing it and giving feedback in rounds |
+| Controller board | KiCad project in `hardware/kicad/` (schematic with wires done, 4-layer PCB routed except 3 connections, see hardware/kicad/README.md). I2C on Qwiic J20 (GPIO24/25) |
 | PC service (Python) | Not started |
 | Firmware | Not started |
 

@@ -8,3 +8,8 @@ build/
 .claude/settings.local.json
 .env
 gui/example-img.js
+# KiCad local/temporary files
+*.lck
+*-backups/
+fp-info-cache
+*.kicad_prl

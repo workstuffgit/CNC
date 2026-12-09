@@ -66,8 +66,10 @@ Power and other pins: **VBUS (40)** = 5 V from USB, which feeds the 74HCT chips.
    machine profile to match.
 4. **Switch inputs:** a 10 k pull-up to 3.3 V, a 1 k series resistor, then 100 nF to GND at the pin (τ ≈ 1 ms).
    The firmware also debounces and polls them, as a backup to the IRQs.
-5. **Encoders:** wired direct at 3.3 V (as you chose). For open-collector outputs, fit 2.2-4.7 k pull-ups to 3.3 V.
-   Keep the cables short, and run the GND with the A/B pair.
+5. **Encoders (updated 2026-12-08): 5 V logic.** J6–J8 supply +5V. Each A/B line: 4.7 k pull-up to +5V (for
+   open-collector outputs), 100 Ω series, then a **74LVC14A** Schmitt inverter on +3V3 (5 V-tolerant inputs) into
+   GPIO10–15. Both A and B are inverted, so the quadrature order (direction) doesn't change. Run GND with the A/B pair.
+   (On a Pico 2 module prototype, don't wire 5 V encoders straight to the GPIOs: use the same buffer.)
 6. **Spindle:** GP9 → logic-level N-MOSFET (or opto) → relay coil with a flyback diode, or the SSR input.
 
 ## RP2350A gotcha (Pico 2 uses the A2 stepping)
@@ -75,6 +77,20 @@ Power and other pins: **VBUS (40)** = 5 V from USB, which feeds the 74HCT chips.
 reliable**. That's why every output that must be *off* at reset (STEP_x, SPINDLE, LASER_PWM, LASER_EN) has an **external
 pull-down of ≤ 8.2 k (4.7 k used)**. The design doesn't rely on internal pull-downs anywhere. Inputs use pull-ups, which this erratum doesn't affect.
 
+## Bare RP2350A board (hardware/kicad, v0.2, 2026-12-08)
+The controller board uses the bare chip, so GPIO23, 24, 25 and 29 are free (the Pico 2 module uses them internally).
+Same GPIO numbers as the table above for everything else, plus:
+
+| GPIO | Chip pin | Signal | Goes to |
+|---|---|---|---|
+| GP23 | 35 | STATUS_LED | LED D3 + 330 Ω (moved from GP25) |
+| GP24 | 36 | I2C0 SDA | J20 Qwiic / STEMMA QT pin 3, 4.7 k pull-up to 3V3 |
+| GP25 | 37 | I2C0 SCL | J20 pin 4, 4.7 k pull-up to 3V3 |
+| GP29 | 43 | SPARE_ADC3 | J17 spare header (GPIO29/ADC3, 3V3, GND) |
+
+J20 pinout (Qwiic standard): 1 GND, 2 3V3, 3 SDA, 4 SCL. I2C runs at 3.3 V; use 3.3 V modules or a level shifter.
+On a Pico 2 *module* (prototyping), GP24/25 aren't on the header, so I2C there would need other pins.
+
 ## Spare / future
-No GPIOs are left. If more I/O is needed later (a probe input, coolant/air assist, a status LED), drop the debug
+No GPIOs are left on the Pico 2 module. If more I/O is needed later (a probe input, coolant/air assist, a status LED), drop the debug
 UART (GP0/1) or add an I2C GPIO expander for the slow signals.

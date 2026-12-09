@@ -78,7 +78,9 @@ take a Chrome `--headless=new --screenshot` at window size 1880x1400, scale 1.5.
 - ACCEPTED: comms/jog watchdog (stop + laser/spindle off if the PC goes quiet).
 - ACCEPTED: Python PC service (aiohttp + pyserial, 127.0.0.1 only); GUI is plain JS + Canvas (no build step,
   three.js only for the 3D toolpath preview).
-- DROPPED: encoder conditioning. Encoders are 3.3 V and wire **directly** to the RP2350 (pull-ups only).
+- ~~DROPPED: encoder conditioning. Encoders are 3.3 V and wire directly to the RP2350.~~ **CHANGED 2026-12-08:**
+  the encoders are **5 V logic** (user). Board v0.3 buffers them with a 74LVC14A (see PINMAP note 5).
+  The stepper STEP/DIR/EN signals are 5 V too (user); the 74HCT245 on +5V already drives them at 5 V.
 - CHANGED: homing is **not** local on the RP2350. Either the user jogs to home and clicks "Set home", or the
   **PC runs homing**: Z, then Y, then X (seek fast, back off, re-seek slow, set zero). Firmware only supplies a
   `SEEK axis,dir,speed` primitive: move until that axis's switch trips, stop, latch position, **no fault**.
@@ -104,7 +106,43 @@ take a Chrome `--headless=new --screenshot` at window size 1880x1400, scale 1.5.
 - The user asked whether a blank RP2350 can be programmed: yes. With blank flash the boot ROM enters USB boot (UF2 drive /
   picotool), and it needs the 12 MHz crystal + USB wiring. SWD via J3 is the backup. OTP isn't needed.
 
+## Controller board design (2026-12-08)
+`hardware/kicad/`: KiCad 7 project (opens in 8/9), generated from `hardware/kicad/gen/design.py`.
+- **User asked:** design the RP2350 board and **bring out I2C**. Confirmed choices: KiCad schematic + PCB, and a
+  **Qwiic / STEMMA QT** connector (J20) for I2C.
+- I2C0 on **GPIO24 (SDA) / GPIO25 (SCL)** (the only free I2C pair), 4.7 k pull-ups. **Status LED moved GPIO25 → GPIO23.**
+  GPIO29 stays spare on J17 (3-pin now: GPIO29, 3V3, GND). PINMAP.md updated.
+- RP2350 core copied from Raspberry Pi's RP2350A Minimal design (checked pin by pin: all 31 non-GPIO pins match).
+  Core decoupling is 0402 so it fits at the QFN pins; everything else stays 0603.
+- Schematic: one A1 sheet, 9 blocks, 98 nets. KiCad's netlist export matches design.py exactly.
+- PCB: **110 × 80 mm** (widened from 100 so all 6 limit connectors sit in one row on the bottom edge), 2 layers, 4 × M3, GND pours both sides, **placed but not routed**. Placement DRC is clean.
+  Auto-routing (Freerouting) wasn't run in the cloud session; route it in KiCad (see hardware/kicad/README.md).
+- **Proposed, not confirmed yet** (changed from the earlier floor plan):
+  - Spindle: K1 relay removed. J5 is now a low-side SSR/relay-module output (+5V, SW−), so **no mains on the board**.
+  - Connectors moved to the edge nearest their RP2350 pins: drivers left, encoders + all 6 limits bottom, E-stop /
+    enclosure / laser / I2C / spare right, USB / 5 V in / SWD top. `diagrams/6_pcb_floorplan` is out of date.
+  - DRV_EN: 4.7 k pull-down fitted (disabled level for common-anode TB6600-type drivers), pull-up DNP.
+  - EXT_5V gets a 100 k bleed resistor; RUN has no external pull-up (as the reference design).
+
+## Board v0.3 (2026-12-08, user asked)
+- **4 layers**: F.Cu signals / In1 solid GND / In2 solid +3V3 / B.Cu signals, 1.6 mm. Inner layers are plane layers.
+  +5V stays as traces. USB-C GND pins solid to the pour, peg holes 0.18 mm clearance. Placement DRC clean.
+- **Schematic redrawn with real wires**; GND, +3V3, +5V and +1V1 use KiCad power symbols (neighbouring pins on
+  one rail share a symbol). Every wired net also has a small name label, so the PCB keeps names like LASER_PWM.
+  7 connections (ESTOP, ENCLOSURE, DIR_Z_5V) use matching labels where a wire couldn't fit.
+  KiCad's netlist export matches design.py exactly; all 129 PCB footprints link to their symbols.
+
+- **Encoders 5 V** (user, 2026-12-08): J6–J8 now supply +5V; 4.7 k pull-ups to +5V, 100 Ω, then U8 74LVC14A
+  (3.3 V supply, 5 V-tolerant Schmitt inputs) into GPIO10–15. Netlist check OK, 131/131 footprints linked.
+
+- **Routed** (2026-12-08, user asked): Freerouting 1.9 (one run) + scripted via fan-out + a finishing router
+  (gen/finish_route.py). ~1,200 segments, ~190 vias. Outer GND pours removed (they only made islands); every
+  GND/+3V3 pad has its own via to the plane. DRC: no clearance/hole errors, **3 open connections** left for the
+  user's KiCad interactive router: USB_CONN_DP at J1 (A6↔B6 and on to U7.1), +3V3 U1.20→C3, ENC_Z_A U1.18→U8.10.
+  A second Freerouting run was blocked in the cloud session; the user can run Freerouting in KiCad instead.
+
 ## Next steps (when resuming)
+0. Finish the 3 open PCB connections (hardware/kicad/README.md → Routing status), refill, DRC, then Gerbers. Confirm the proposed board changes above.
 1. Review `PROTOCOL.md` (draft v0.1) with the user. Design choices in it they haven't confirmed yet:
    JOG/SEEK are firmware-local single-axis trapezoids; feed hold / abort / rate override work by scaling the
    playback rate (no re-planning); laser power scales with that rate; a queue underrun while moving is a fault.

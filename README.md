@@ -15,6 +15,7 @@ Firmware and the PC service aren't started yet.
 | `diagrams/` | Hardware, firmware, PC software and flow diagrams, controller board block diagram, PCB floor plan |
 | `gui/` | GUI layout mockup: open `gui/index.html` in Chrome |
 | `hardware/` | Preliminary BOM (`BOM.md` / `.csv` / `.xlsx`) with buying links |
+| `hardware/kicad/` | Controller board KiCad project: schematic + placed PCB (routing next), I2C on a Qwiic port |
 | `CLAUDE.md` | Handoff notes for an AI coding assistant |
 
 ![PC software](diagrams/3_pc_software.png)
