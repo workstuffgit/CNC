@@ -12,8 +12,9 @@ Firmware and the PC service aren't started yet.
 | `NOTES.md` | Requirements, decisions, feedback log, next steps |
 | `PROTOCOL.md` | PC ↔ RP2350 USB protocol (draft) |
 | `PINMAP.md` | Pico 2 pin map + interface circuits (draft) |
-| `diagrams/` | Hardware, firmware, PC software and flow diagrams |
+| `diagrams/` | Hardware, firmware, PC software and flow diagrams, controller board block diagram, PCB floor plan |
 | `gui/` | GUI layout mockup: open `gui/index.html` in Chrome |
+| `hardware/` | Preliminary BOM (`BOM.md` / `.csv` / `.xlsx`) with buying links |
 | `CLAUDE.md` | Handoff notes for an AI coding assistant |
 
 ![PC software](diagrams/3_pc_software.png)

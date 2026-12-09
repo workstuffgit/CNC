@@ -65,6 +65,8 @@ Do what's standard for wood engraving and routing (confirmed by the user):
 | `2_firmware.png/.svg` (`.mmd`) | RP2350 firmware: core0 comms/supervisor, core1 motion, PIO, safety supervisor, command set |
 | `3_pc_software.png` (`.html` source) | Detailed PC software: browser shell/tabs/editors, service importers → path gen → job build → planner → transport |
 | `4_flow.png/.svg` (`.mmd`) | Setup order (machine → heads → session) and the step-by-step flow of each tab, plus error handling |
+| `5_controller_board.png/.svg` (`make_board.py`) | Controller board, **bare RP2350A** (2026-12-08): crystal, QSPI flash + BOOTSEL, on-chip 1.1 V regulator (3.3 µH), decoupling, RUN, SWD; USB-C (CC 5.1 k, PTC, ESD, 27 Ω), optional ext 5 V + ideal-diode OR, 3.3 V LDO; 74HCT245 shifter, laser gate (74HCT14/11), spindle MOSFET, encoder + RC switch inputs, all connectors J1–J19, power budget. Same GPIO numbers as PINMAP.md; GPIO23/24/29 become spare and GPIO25 a status LED. Part values are from the RP2350 datasheet + Pico 2 design and are **unverified**: check them before layout. Proposed parts (LDO, ideal diodes, MOSFET, ESD) aren't confirmed by the user. |
+| `6_pcb_floorplan.png/.svg` (`make_floorplan.py`) | **Preliminary PCB floor plan**, to scale (2026-12-08). Zones + rough footprints: power top-left (USB-C, ext 5 V), MCU centre (VREG corner, crystal, flash, BOOT/RUN), debug + spare headers on the top edge, HCT245 + J4 drivers on the right edge, laser gate + J19 and spindle relay K1 + J5 bottom-right, encoders J6–J8 on the left edge, 8 switch inputs with RC filters along the bottom. **All proposals, not confirmed:** 100 × 80 mm, 2-layer 1.6 mm, JST-XH 2.5 mm signal connectors, 3.5 / 5.08 mm terminals, 4 × M3. Open question: keep mains off the board (external SSR, recommended) or switch it on K1 (needs ≥ 8 mm creepage + slot). |
 
 To re-render the `.mmd` files: `npm i @mermaid-js/mermaid-cli` in a temp folder (with `PUPPETEER_SKIP_DOWNLOAD=1`), then run
 `mmdc -p pp.json` where `pp.json` points `executablePath` at the installed Chrome. To get the PNG from `3_pc_software.html`,
@@ -94,6 +96,13 @@ take a Chrome `--headless=new --screenshot` at window size 1880x1400, scale 1.5.
 - The CNC tab scope above is **confirmed** (G-code sender + profile/pocket/engrave/V-carve CAM + tool library).
 - **The laser has a safety enclosure switch, wired to the RP2350.** If it opens, the laser turns off at once in
   firmware, the same as on a safety stop. The laser can't be turned on while the switch is open.
+
+## Hardware (2026-12-08)
+- `hardware/BOM.*` from `make_bom.py`: 49 lines, 124 parts on the PCB + cable-side JST-XH parts + Debug Probe + optional Pico 2.
+  Links are DigiKey / Mouser / LCSC searches by exact MPN (no prices: not checked live). Least-sure MPNs: L1
+  `AOTA-B201610S3R3-101-T` (from memory of the Pico 2 design) and the RP2350A reel order code. Proposed parts are marked.
+- The user asked whether a blank RP2350 can be programmed: yes. With blank flash the boot ROM enters USB boot (UF2 drive /
+  picotool), and it needs the 12 MHz crystal + USB wiring. SWD via J3 is the backup. OTP isn't needed.
 
 ## Next steps (when resuming)
 1. Review `PROTOCOL.md` (draft v0.1) with the user. Design choices in it they haven't confirmed yet:

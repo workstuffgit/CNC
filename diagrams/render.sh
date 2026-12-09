@@ -16,3 +16,14 @@ done
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1.5 \
   --window-size=1880,1400 --screenshot="$(cygpath -w "$PWD")\3_pc_software.png" \
   "file:///$(cygpath -m "$PWD")/3_pc_software.html"
+
+# controller board (generated SVG -> PNG). make_board.py prints "wrote <path> <width> x <height>"
+WH=$(python make_board.py | awk '{print $3 "," $5}')
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1.25 \
+  --window-size="$WH" --screenshot="$(cygpath -m "$PWD")/5_controller_board.png" \
+  "file:///$(cygpath -m "$PWD")/5_controller_board.svg"
+# PCB floor plan (generated SVG -> PNG)
+WH=$(python make_floorplan.py | awk '{print $3 "," $5}')
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1.3 \
+  --window-size="$WH" --screenshot="$(cygpath -m "$PWD")/6_pcb_floorplan.png" \
+  "file:///$(cygpath -m "$PWD")/6_pcb_floorplan.svg"

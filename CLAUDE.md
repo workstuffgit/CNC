@@ -28,11 +28,12 @@ Don't start the firmware or the service until the user says so.
 NOTES.md          decisions log + feedback rounds + next steps  (keep it updated after every change)
 PROTOCOL.md       PC <-> RP2350 USB protocol
 PINMAP.md         Pico 2 GPIO map + interface circuits
-diagrams/         *.mmd / 3_pc_software.html sources + rendered png/svg; render.sh rebuilds them
+diagrams/         *.mmd / 3_pc_software.html / make_board.py (board block diagram) / make_floorplan.py (PCB floor plan, mm-scale) sources + rendered png/svg; render.sh rebuilds them
 gui/index.html    main window (tabs: Machine | CNC | Laser | Writing (pen); each mode tab has Job + Head sub-tabs)
 gui/app.js        all UI: small HTML builders (sl/num/sel/seg/sec/pane…), tab views, demo states, canvas demo drawings
 gui/style.css     dark theme, layout grid
 gui/imagelab.html image lab (separate window, real canvas image processing)
+hardware/         make_bom.py → BOM.md / BOM.csv / BOM.xlsx (preliminary, distributor search links by MPN)
 ```
 
 ## How to run / check things

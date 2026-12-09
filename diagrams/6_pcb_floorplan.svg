@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1590" height="930" viewBox="0 0 1590 930">
+<style>text{font-family:"Segoe UI",Arial,sans-serif}.T{font-size:21px;font-weight:700}.s{font-size:13px;fill:#4b5563}.z{font-size:12px;font-weight:700}.r{font-size:10.5px;font-weight:700}.l{font-size:9.5px;fill:#334155}.e{font-size:11px;font-weight:600;fill:#334155}.d{font-size:12px;font-weight:600}.h{font-size:16px;font-weight:700}.nt{font-size:12.5px;font-weight:700;fill:#1e3a8a}.n{font-size:12px;fill:#111}</style>
+<rect width="1590" height="930" fill="#fff"/>
+<text x="20" y="32" class="T">CNC controller board: preliminary PCB floor plan (top view, to scale)</text>
+<text x="20" y="54" class="s">Zones and rough part footprints only, not a layout. Refs match 5_controller_board. Red dot = pin 1. Dashed circles = mounting-hole keep-outs.</text>
+<rect x="124.0" y="163.0" width="252.0" height="144.0" rx="10.8" fill="#ffedd5" fill-opacity="0.75" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="133.0" y="186.4" class="z" text-anchor="start" style="fill:#c2410c">POWER</text>
+<rect x="367.0" y="172.0" width="279.0" height="342.0" rx="10.8" fill="#dcfce7" fill-opacity="0.75" stroke="#166534" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="376.0" y="195.4" class="z" text-anchor="start" style="fill:#166534">MCU: RP2350A + support</text>
+<rect x="664.0" y="154.0" width="306.0" height="270.0" rx="10.8" fill="#ede9fe" fill-opacity="0.75" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="673.0" y="177.4" class="z" text-anchor="start" style="fill:#6d28d9">STEP / DIR buffer</text>
+<rect x="628.0" y="433.0" width="342.0" height="99.0" rx="10.8" fill="#fee2e2" fill-opacity="0.75" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="637.0" y="456.4" class="z" text-anchor="start" style="fill:#b91c1c">LASER GATE</text>
+<rect x="628.0" y="532.0" width="342.0" height="144.0" rx="10.8" fill="#fef3c7" fill-opacity="0.75" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="637.0" y="555.4" class="z" text-anchor="start" style="fill:#b45309">SPINDLE</text>
+<rect x="70.0" y="307.0" width="270.0" height="378.0" rx="10.8" fill="#e0f2fe" fill-opacity="0.75" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="79.0" y="330.4" class="z" text-anchor="start" style="fill:#0369a1">ENCODERS</text>
+<rect x="151.0" y="676.0" width="747.0" height="144.0" rx="10.8" fill="#f1f5f9" fill-opacity="0.75" stroke="#475569" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="160.0" y="699.4" class="z" text-anchor="start" style="fill:#475569">SWITCH INPUTS: RC filters + connectors</text>
+<rect x="358.0" y="523.0" width="261.0" height="144.0" rx="10.8" fill="#fafafa" fill-opacity="0.75" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="367.0" y="546.4" class="z" text-anchor="start" style="fill:#9ca3af">free: test points, logo, notes</text>
+<rect x="178.0" y="100.0" width="81.0" height="67.5" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="183.0" cy="105.0" r="2.2" fill="#b91c1c"/>
+<text x="218.5" y="133.8" class="r" text-anchor="middle" style="fill:#111">J1</text>
+<text x="218.5" y="157.2" class="l" text-anchor="middle" style="fill:#111">USB-C</text>
+<rect x="286.0" y="100.0" width="67.5" height="72.0" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="291.0" cy="105.0" r="2.2" fill="#b91c1c"/>
+<text x="319.8" y="136.0" class="r" text-anchor="middle" style="fill:#111">J2</text>
+<text x="319.8" y="159.4" class="l" text-anchor="middle" style="fill:#111">ext 5 V</text>
+<rect x="182.5" y="181.0" width="28.8" height="14.4" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="196.9" y="196.3" class="r" text-anchor="middle" style="fill:#111">F1</text>
+<rect x="223.0" y="181.0" width="27.0" height="27.0" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="236.5" y="202.6" class="r" text-anchor="middle" style="fill:#fff">U7</text>
+<text x="236.5" y="227.8" class="l" text-anchor="middle" style="fill:#334155">ESD</text>
+<rect x="277.0" y="190.0" width="27.0" height="27.0" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="290.5" y="211.6" class="r" text-anchor="middle" style="fill:#fff">D4</text>
+<rect x="313.0" y="190.0" width="27.0" height="27.0" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="326.5" y="211.6" class="r" text-anchor="middle" style="fill:#fff">D5</text>
+<text x="317.5" y="184.6" class="l" text-anchor="middle">ideal-diode OR</text>
+<rect x="268.0" y="253.0" width="27.0" height="27.0" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="281.5" y="274.6" class="r" text-anchor="middle" style="fill:#fff">U2</text>
+<text x="281.5" y="299.8" class="l" text-anchor="middle" style="fill:#334155">LDO</text>
+<rect x="308.5" y="257.5" width="18.0" height="11.2" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="317.5" y="271.2" class="r" text-anchor="middle" style="fill:#111">C</text>
+<rect x="335.5" y="257.5" width="18.0" height="11.2" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="344.5" y="271.2" class="r" text-anchor="middle" style="fill:#111">C</text>
+<rect x="160.0" y="253.0" width="14.4" height="7.2" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="167.2" y="264.7" class="r" text-anchor="middle" style="fill:#111">D2</text>
+<text x="167.2" y="280.0" class="l" text-anchor="middle">PWR LED</text>
+<rect x="412.0" y="100.0" width="54.0" height="40.5" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="417.0" cy="105.0" r="2.2" fill="#b91c1c"/>
+<text x="439.0" y="128.3" class="r" text-anchor="middle" style="fill:#111">J3</text>
+<text x="439.0" y="160.3" class="l" text-anchor="middle" style="fill:#334155">SWD</text>
+<rect x="493.0" y="100.0" width="68.4" height="22.5" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="498.0" cy="105.0" r="2.2" fill="#b91c1c"/>
+<text x="527.2" y="119.3" class="r" text-anchor="middle" style="fill:#111">J9</text>
+<text x="527.2" y="137.8" class="l" text-anchor="middle">UART</text>
+<rect x="583.0" y="100.0" width="114.3" height="22.5" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="588.0" cy="105.0" r="2.2" fill="#b91c1c"/>
+<text x="640.1" y="119.3" class="r" text-anchor="middle" style="fill:#111">J17</text>
+<text x="639.7" y="137.8" class="l" text-anchor="middle">spare GPIO</text>
+<rect x="466.0" y="298.0" width="63.0" height="63.0" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="497.5" y="329.5" class="r" text-anchor="middle" style="fill:#fff">U1</text>
+<text x="497.5" y="352.9" class="l" text-anchor="middle" style="fill:#fff">RP2350A</text>
+<rect x="453.4" y="285.4" width="88.2" height="88.2" rx="2.7" fill="none" fill-opacity="1" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="497.5" y="391.6" class="l" text-anchor="middle" style="fill:#166534">decoupling ring: 100 nF at every pin</text>
+<rect x="421.0" y="253.0" width="28.8" height="22.5" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="435.4" y="272.4" class="r" text-anchor="middle" style="fill:#111">Y1</text>
+<text x="435.4" y="245.8" class="l" text-anchor="middle">12 MHz</text>
+<rect x="394.0" y="307.0" width="45.0" height="54.0" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="416.5" y="334.0" class="r" text-anchor="middle" style="fill:#fff">U3</text>
+<text x="416.5" y="357.4" class="l" text-anchor="middle" style="fill:#fff">flash</text>
+<rect x="551.5" y="253.0" width="18.0" height="14.4" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="560.5" y="268.3" class="r" text-anchor="middle" style="fill:#111">L1</text>
+<rect x="578.5" y="253.0" width="18.0" height="11.2" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="587.5" y="266.7" class="r" text-anchor="middle" style="fill:#111">C</text>
+<rect x="578.5" y="275.5" width="18.0" height="11.2" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="587.5" y="289.2" class="r" text-anchor="middle" style="fill:#111">C</text>
+<text x="572.2" y="244.0" class="l" text-anchor="middle">VREG corner</text>
+<rect x="412.0" y="217.0" width="27.0" height="18.0" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="425.5" y="234.1" class="r" text-anchor="middle" style="fill:#111">R</text>
+<text x="425.5" y="211.6" class="l" text-anchor="middle">27 Ω ×2</text>
+<rect x="394.0" y="442.0" width="54.0" height="31.5" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="421.0" y="465.8" class="r" text-anchor="middle" style="fill:#fff">SW1</text>
+<text x="421.0" y="493.3" class="l" text-anchor="middle" style="fill:#334155">BOOT</text>
+<rect x="466.0" y="442.0" width="54.0" height="31.5" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="493.0" y="465.8" class="r" text-anchor="middle" style="fill:#fff">SW2</text>
+<text x="493.0" y="493.3" class="l" text-anchor="middle" style="fill:#334155">RUN</text>
+<rect x="565.0" y="442.0" width="14.4" height="7.2" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="572.2" y="453.7" class="r" text-anchor="middle" style="fill:#111">D3</text>
+<text x="572.2" y="469.0" class="l" text-anchor="middle">status</text>
+<path d="M218.5,167.5 L218.5,208.0 M236.5,208.0 L236.5,226.0 L412.0,226.0 M439.0,226.0 L484.0,226.0 L484.0,298.0" fill="none" stroke="#1e40af" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="331.0" y="243.1" class="l" text-anchor="middle" style="fill:#1e40af">USB D+/D− pair: short, no vias</text>
+<rect x="745.0" y="235.0" width="58.5" height="57.6" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="774.2" y="263.8" class="r" text-anchor="middle" style="fill:#fff">U4</text>
+<text x="774.2" y="287.2" class="l" text-anchor="middle" style="fill:#fff">HCT245</text>
+<rect x="745.0" y="311.5" width="58.5" height="14.4" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="774.2" y="326.8" class="r" text-anchor="middle" style="fill:#111">RN</text>
+<text x="774.2" y="345.7" class="l" text-anchor="middle" style="fill:#334155">pull-downs</text>
+<rect x="918.2" y="172.0" width="51.8" height="246.6" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="923.2" cy="177.0" r="2.2" fill="#b91c1c"/>
+<text x="952.2" y="295.3" class="r" text-anchor="middle" style="fill:#111" transform="rotate(-90 952.2 295.3)">J4  STEPPER DRIVERS (10)</text>
+<rect x="718.0" y="464.5" width="45.0" height="57.6" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="740.5" y="493.3" class="r" text-anchor="middle" style="fill:#fff">U5</text>
+<text x="740.5" y="516.7" class="l" text-anchor="middle" style="fill:#fff">HCT14</text>
+<rect x="781.0" y="464.5" width="45.0" height="57.6" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="803.5" y="493.3" class="r" text-anchor="middle" style="fill:#fff">U6</text>
+<text x="803.5" y="516.7" class="l" text-anchor="middle" style="fill:#fff">HCT11</text>
+<rect x="918.2" y="442.0" width="51.8" height="89.1" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="923.2" cy="447.0" r="2.2" fill="#b91c1c"/>
+<text x="952.2" y="486.6" class="r" text-anchor="middle" style="fill:#111" transform="rotate(-90 952.2 486.6)">J19 LASER</text>
+<rect x="718.0" y="541.0" width="171.0" height="135.0" rx="3.6" fill="#fde68a" fill-opacity="1" stroke="#92400e" stroke-width="1.2"/>
+<text x="803.5" y="608.5" class="r" text-anchor="middle" style="fill:#111">K1</text>
+<text x="803.5" y="631.9" class="l" text-anchor="middle" style="fill:#111">relay 5 V</text>
+<rect x="655.0" y="577.0" width="27.0" height="27.0" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="668.5" y="598.6" class="r" text-anchor="middle" style="fill:#fff">Q1</text>
+<rect x="655.0" y="622.0" width="31.5" height="23.4" rx="3.6" fill="#1f2937" fill-opacity="1" stroke="#111827" stroke-width="1.2"/>
+<text x="670.8" y="641.8" class="r" text-anchor="middle" style="fill:#fff">D1</text>
+<rect x="898.0" y="559.0" width="72.0" height="91.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="903.0" cy="564.0" r="2.2" fill="#b91c1c"/>
+<text x="934.0" y="613.0" class="r" text-anchor="middle" style="fill:#111">J5</text>
+<text x="934.0" y="663.4" class="l" text-anchor="middle">SPINDLE</text>
+<rect x="70.0" y="334.0" width="51.8" height="111.6" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="75.0" cy="339.0" r="2.2" fill="#b91c1c"/>
+<text x="104.0" y="389.8" class="r" text-anchor="middle" style="fill:#111" transform="rotate(-90 104.0 389.8)">J6 ENC X</text>
+<rect x="151.0" y="361.0" width="36.0" height="18.0" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="169.0" y="378.1" class="r" text-anchor="middle" style="fill:#111">RN</text>
+<rect x="70.0" y="451.0" width="51.8" height="111.6" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="75.0" cy="456.0" r="2.2" fill="#b91c1c"/>
+<text x="104.0" y="506.8" class="r" text-anchor="middle" style="fill:#111" transform="rotate(-90 104.0 506.8)">J7 ENC Y</text>
+<rect x="151.0" y="478.0" width="36.0" height="18.0" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="169.0" y="495.1" class="r" text-anchor="middle" style="fill:#111">RN</text>
+<rect x="70.0" y="568.0" width="51.8" height="111.6" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="75.0" cy="573.0" r="2.2" fill="#b91c1c"/>
+<text x="104.0" y="623.8" class="r" text-anchor="middle" style="fill:#111" transform="rotate(-90 104.0 623.8)">J8 ENC Z</text>
+<rect x="151.0" y="595.0" width="36.0" height="18.0" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="169.0" y="612.1" class="r" text-anchor="middle" style="fill:#111">RN</text>
+<text x="205.0" y="663.4" class="l" text-anchor="middle" style="fill:#0369a1">pull-ups 4.7 k next to each connector</text>
+<rect x="178.0" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="183.0" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="211.3" y="802.2" class="r" text-anchor="middle" style="fill:#111">J10</text>
+<rect x="187.0" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="211.3" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="211.3" y="850.6" class="e" text-anchor="middle" style="fill:#334155">X−</text>
+<rect x="264.4" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="269.4" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="297.7" y="802.2" class="r" text-anchor="middle" style="fill:#111">J11</text>
+<rect x="273.4" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="297.7" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="297.7" y="850.6" class="e" text-anchor="middle" style="fill:#334155">X+</text>
+<rect x="350.8" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="355.8" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="384.1" y="802.2" class="r" text-anchor="middle" style="fill:#111">J12</text>
+<rect x="359.8" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="384.1" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="384.1" y="850.6" class="e" text-anchor="middle" style="fill:#334155">Y−</text>
+<rect x="437.2" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="442.2" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="470.5" y="802.2" class="r" text-anchor="middle" style="fill:#111">J13</text>
+<rect x="446.2" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="470.5" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="470.5" y="850.6" class="e" text-anchor="middle" style="fill:#334155">Y+</text>
+<rect x="523.6" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="528.6" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="556.9" y="802.2" class="r" text-anchor="middle" style="fill:#111">J14</text>
+<rect x="532.6" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="556.9" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="556.9" y="850.6" class="e" text-anchor="middle" style="fill:#334155">Z−</text>
+<rect x="610.0" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="615.0" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="643.3" y="802.2" class="r" text-anchor="middle" style="fill:#111">J15</text>
+<rect x="619.0" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="643.3" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="643.3" y="850.6" class="e" text-anchor="middle" style="fill:#334155">Z+</text>
+<rect x="696.4" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="701.4" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="729.7" y="802.2" class="r" text-anchor="middle" style="fill:#111">J16</text>
+<rect x="705.4" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="729.7" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="729.7" y="850.6" class="e" text-anchor="middle" style="fill:#b91c1c">E-STOP</text>
+<rect x="782.8" y="768.2" width="66.6" height="51.8" rx="3.6" fill="#e5e7eb" fill-opacity="1" stroke="#374151" stroke-width="1.2"/>
+<circle cx="787.8" cy="773.2" r="2.2" fill="#b91c1c"/>
+<text x="816.1" y="802.2" class="r" text-anchor="middle" style="fill:#111">J18</text>
+<rect x="791.8" y="703.0" width="48.6" height="19.8" rx="3.6" fill="#94a3b8" fill-opacity="1" stroke="#475569" stroke-width="1.2"/>
+<text x="816.1" y="721.0" class="r" text-anchor="middle" style="fill:#111">RC</text>
+<text x="816.1" y="850.6" class="e" text-anchor="middle" style="fill:#b91c1c">ENCL</text>
+<circle cx="106.0" cy="136.0" r="31.5" fill="none" stroke="#9ca3af" stroke-dasharray="3 3"/>
+<circle cx="106.0" cy="136.0" r="14.4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="934.0" cy="136.0" r="31.5" fill="none" stroke="#9ca3af" stroke-dasharray="3 3"/>
+<circle cx="934.0" cy="136.0" r="14.4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="106.0" cy="784.0" r="31.5" fill="none" stroke="#9ca3af" stroke-dasharray="3 3"/>
+<circle cx="106.0" cy="784.0" r="14.4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="934.0" cy="784.0" r="31.5" fill="none" stroke="#9ca3af" stroke-dasharray="3 3"/>
+<circle cx="934.0" cy="784.0" r="14.4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<rect x="70.0" y="100.0" width="900.0" height="720.0" rx="27.0" fill="none" fill-opacity="1" stroke="#111" stroke-width="3"/>
+<path d="M70.0,872.0 L970.0,872.0 M70.0,864.0 L70.0,880.0 M970.0,864.0 L970.0,880.0" stroke="#111" fill="none"/>
+<text x="520.0" y="867.7" class="d" text-anchor="middle">100 mm</text>
+<path d="M30.0,100.0 L30.0,820.0 M22.0,100.0 L38.0,100.0 M22.0,820.0 L38.0,820.0" stroke="#111" fill="none"/>
+<text x="24.0" y="460.0" class="d" text-anchor="middle" transform="rotate(-90 24.0 460.0)">80 mm</text>
+<path d="M70.0,72.0 L160.0,72.0" stroke="#111" stroke-width="3"/>
+<text x="169.0" y="73.9" class="l" text-anchor="start">10 mm</text>
+<text x="520.0" y="89.2" class="e" text-anchor="middle">TOP edge: USB-C, ext 5 V, debug + spare headers</text>
+<text x="983.5" y="460.0" class="e" text-anchor="middle" transform="rotate(90 983.5 460.0)">RIGHT edge: drivers, laser, spindle</text>
+<text x="56.5" y="460.0" class="e" text-anchor="middle" transform="rotate(-90 56.5 460.0)">LEFT edge: encoders</text>
+<text x="1030.0" y="90" class="h">Layout notes</text>
+<text x="1030.0" y="116" class="nt">Proposed, needs your OK</text>
+<text x="1040.0" y="134" class="n">100 × 80 mm, 2-layer, 1.6 mm FR-4, 1 oz copper.</text>
+<text x="1040.0" y="150" class="n">JST-XH 2.5 mm for all signal wiring (polarised, locking).</text>
+<text x="1040.0" y="166" class="n">3.5 mm pluggable terminal for ext 5 V; 5.08 mm terminal for J5.</text>
+<text x="1040.0" y="182" class="n">4 × M3 holes, 4 mm from the edges, 7 mm keep-out.</text>
+<text x="1030.0" y="208" class="nt">RP2350 corner (copy the Pico 2 layout)</text>
+<text x="1040.0" y="226" class="n">L1 + its caps within 2 mm of VREG_LX / DVDD.</text>
+<text x="1040.0" y="242" class="n">Y1 within 3 mm of XIN/XOUT, GND guard around it.</text>
+<text x="1040.0" y="258" class="n">U3 flash right next to the QSPI pins.</text>
+<text x="1040.0" y="274" class="n">100 nF at every IOVDD / DVDD pin, on the same side.</text>
+<text x="1040.0" y="290" class="n">Exposed pad: via array into solid GND.</text>
+<text x="1030.0" y="316" class="nt">USB</text>
+<text x="1040.0" y="334" class="n">J1 → U7 ESD → 27 Ω → U1, short and direct.</text>
+<text x="1040.0" y="350" class="n">D+/D− as a pair, no stubs, avoid vias.</text>
+<text x="1030.0" y="376" class="nt">Field wiring on the edges, grouped</text>
+<text x="1040.0" y="394" class="n">Each connector sits next to its own circuit</text>
+<text x="1040.0" y="410" class="n">(buffer, gate, RC filters, pull-ups).</text>
+<text x="1040.0" y="426" class="n">Label every pin on the silkscreen; mark pin 1.</text>
+<text x="1030.0" y="452" class="nt">Spindle / mains</text>
+<text x="1040.0" y="470" class="n">Best: keep mains OFF this board. Drive an external</text>
+<text x="1040.0" y="486" class="n">SSR or relay module from J5.</text>
+<text x="1040.0" y="502" class="n">If K1 switches mains: ≥ 8 mm creepage, milled</text>
+<text x="1040.0" y="518" class="n">slot, no copper under the contact side.</text>
+<text x="1030.0" y="544" class="nt">Ground + noise</text>
+<text x="1040.0" y="562" class="n">One solid GND pour on both layers, stitching vias.</text>
+<text x="1040.0" y="578" class="n">Relay coil loop (Q1, D1, K1) kept small and away</text>
+<text x="1040.0" y="594" class="n">from Y1 and the USB pair.</text>
+<text x="1040.0" y="610" class="n">Test points: +5V, +3V3, 1V1, GND, SWD.</text>
+</svg>

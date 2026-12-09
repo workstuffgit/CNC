@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2180" height="1238" viewBox="0 0 2180 1238">
+<style>text{font-family:"Segoe UI",Arial,sans-serif}.t{font-size:13.5px;font-weight:700}.b{font-size:12px;fill:#111}.h{font-size:17px;font-weight:700}.p{font-size:12px;font-family:Consolas,monospace;fill:#14532d}.w{font-size:11.5px;font-weight:600;fill:#334155}.T{font-size:22px;font-weight:700}.s{font-size:13px;fill:#4b5563}</style>
+<rect width="2180" height="1238" fill="#fff"/>
+<text x="20" y="34" class="T">CNC controller board: RP2350A, support parts, level shifting and connectors</text>
+<text x="20" y="56" class="s">Bare-chip version of PINMAP.md (same GPIO numbers). Orange = power, blue = chip support, purple = I/O stage, red = safety, grey = connectors.</text>
+<rect x="960" y="104" width="360" height="870" rx="10" fill="#dcfce7" stroke="#166534" stroke-width="2.4"/>
+<text x="1140.0" y="128" class="h" text-anchor="middle" fill="#166534">U1 RP2350A (QFN-60)</text>
+<text x="1140.0" y="146" class="b" text-anchor="middle">2× Cortex-M33 · 520 KB SRAM · 3 PIO · USB 1.1 FS device</text>
+<line x1="950" y1="168" x2="960" y2="168" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="172" class="p">IOVDD</text>
+<line x1="950" y1="194" x2="960" y2="194" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="198" class="p">IOVDD</text>
+<line x1="950" y1="220" x2="960" y2="220" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="224" class="p">IOVDD</text>
+<line x1="950" y1="246" x2="960" y2="246" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="250" class="p">IOVDD</text>
+<line x1="950" y1="272" x2="960" y2="272" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="276" class="p">IOVDD</text>
+<line x1="950" y1="298" x2="960" y2="298" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="302" class="p">IOVDD</text>
+<line x1="950" y1="324" x2="960" y2="324" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="328" class="p">QSPI_IOVDD</text>
+<line x1="950" y1="350" x2="960" y2="350" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="354" class="p">USB_OTP_VDD</text>
+<line x1="950" y1="376" x2="960" y2="376" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="380" class="p">ADC_AVDD</text>
+<line x1="950" y1="402" x2="960" y2="402" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="406" class="p">VREG_VIN</text>
+<line x1="950" y1="428" x2="960" y2="428" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="432" class="p">VREG_AVDD</text>
+<line x1="950" y1="454" x2="960" y2="454" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="458" class="p">VREG_LX</text>
+<line x1="950" y1="480" x2="960" y2="480" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="484" class="p">VREG_FB</text>
+<line x1="950" y1="506" x2="960" y2="506" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="510" class="p">DVDD</text>
+<line x1="950" y1="532" x2="960" y2="532" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="536" class="p">DVDD</text>
+<line x1="950" y1="558" x2="960" y2="558" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="562" class="p">DVDD</text>
+<line x1="950" y1="584" x2="960" y2="584" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="588" class="p">VREG_PGND</text>
+<line x1="950" y1="610" x2="960" y2="610" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="614" class="p">XIN</text>
+<line x1="950" y1="636" x2="960" y2="636" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="640" class="p">XOUT</text>
+<line x1="950" y1="662" x2="960" y2="662" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="666" class="p">QSPI_SS</text>
+<line x1="950" y1="688" x2="960" y2="688" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="692" class="p">QSPI_SCLK</text>
+<line x1="950" y1="714" x2="960" y2="714" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="718" class="p">QSPI_SD0</text>
+<line x1="950" y1="740" x2="960" y2="740" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="744" class="p">QSPI_SD1</text>
+<line x1="950" y1="766" x2="960" y2="766" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="770" class="p">QSPI_SD2</text>
+<line x1="950" y1="792" x2="960" y2="792" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="796" class="p">QSPI_SD3</text>
+<line x1="950" y1="818" x2="960" y2="818" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="822" class="p">USB_DP</text>
+<line x1="950" y1="844" x2="960" y2="844" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="848" class="p">USB_DM</text>
+<line x1="950" y1="870" x2="960" y2="870" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="874" class="p">RUN</text>
+<line x1="950" y1="896" x2="960" y2="896" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="900" class="p">SWCLK</text>
+<line x1="950" y1="922" x2="960" y2="922" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="926" class="p">SWDIO</text>
+<line x1="950" y1="948" x2="960" y2="948" stroke="#166534" stroke-width="1.4"/>
+<text x="968" y="952" class="p">GND (exposed pad)</text>
+<line x1="1320" y1="168" x2="1330" y2="168" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="172" class="p" text-anchor="end">DBG_TX  GPIO0</text>
+<line x1="1320" y1="194" x2="1330" y2="194" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="198" class="p" text-anchor="end">DBG_RX  GPIO1</text>
+<line x1="1320" y1="220" x2="1330" y2="220" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="224" class="p" text-anchor="end">STEP_X  GPIO2</text>
+<line x1="1320" y1="246" x2="1330" y2="246" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="250" class="p" text-anchor="end">DIR_X  GPIO3</text>
+<line x1="1320" y1="272" x2="1330" y2="272" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="276" class="p" text-anchor="end">STEP_Y  GPIO4</text>
+<line x1="1320" y1="298" x2="1330" y2="298" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="302" class="p" text-anchor="end">DIR_Y  GPIO5</text>
+<line x1="1320" y1="324" x2="1330" y2="324" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="328" class="p" text-anchor="end">STEP_Z  GPIO6</text>
+<line x1="1320" y1="350" x2="1330" y2="350" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="354" class="p" text-anchor="end">DIR_Z  GPIO7</text>
+<line x1="1320" y1="376" x2="1330" y2="376" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="380" class="p" text-anchor="end">DRV_EN  GPIO8</text>
+<line x1="1320" y1="402" x2="1330" y2="402" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="406" class="p" text-anchor="end">SPINDLE  GPIO9</text>
+<line x1="1320" y1="428" x2="1330" y2="428" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="432" class="p" text-anchor="end">ENC_X_A  GPIO10</text>
+<line x1="1320" y1="454" x2="1330" y2="454" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="458" class="p" text-anchor="end">ENC_X_B  GPIO11</text>
+<line x1="1320" y1="480" x2="1330" y2="480" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="484" class="p" text-anchor="end">ENC_Y_A  GPIO12</text>
+<line x1="1320" y1="506" x2="1330" y2="506" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="510" class="p" text-anchor="end">ENC_Y_B  GPIO13</text>
+<line x1="1320" y1="532" x2="1330" y2="532" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="536" class="p" text-anchor="end">ENC_Z_A  GPIO14</text>
+<line x1="1320" y1="558" x2="1330" y2="558" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="562" class="p" text-anchor="end">ENC_Z_B  GPIO15</text>
+<line x1="1320" y1="584" x2="1330" y2="584" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="588" class="p" text-anchor="end">LIM_X_MIN  GPIO16</text>
+<line x1="1320" y1="610" x2="1330" y2="610" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="614" class="p" text-anchor="end">LIM_X_MAX  GPIO17</text>
+<line x1="1320" y1="636" x2="1330" y2="636" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="640" class="p" text-anchor="end">LIM_Y_MIN  GPIO18</text>
+<line x1="1320" y1="662" x2="1330" y2="662" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="666" class="p" text-anchor="end">LIM_Y_MAX  GPIO19</text>
+<line x1="1320" y1="688" x2="1330" y2="688" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="692" class="p" text-anchor="end">LIM_Z_MIN  GPIO20</text>
+<line x1="1320" y1="714" x2="1330" y2="714" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="718" class="p" text-anchor="end">LIM_Z_MAX  GPIO21</text>
+<line x1="1320" y1="740" x2="1330" y2="740" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="744" class="p" text-anchor="end">ESTOP  GPIO22</text>
+<line x1="1320" y1="766" x2="1330" y2="766" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="770" class="p" text-anchor="end" fill="#6b7280">spare  GPIO23</text>
+<line x1="1320" y1="792" x2="1330" y2="792" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="796" class="p" text-anchor="end" fill="#6b7280">spare  GPIO24</text>
+<line x1="1320" y1="818" x2="1330" y2="818" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="822" class="p" text-anchor="end">STATUS_LED  GPIO25</text>
+<line x1="1320" y1="844" x2="1330" y2="844" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="848" class="p" text-anchor="end">ENCLOSURE  GPIO26</text>
+<line x1="1320" y1="870" x2="1330" y2="870" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="874" class="p" text-anchor="end">LASER_PWM  GPIO27</text>
+<line x1="1320" y1="896" x2="1330" y2="896" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="900" class="p" text-anchor="end">LASER_EN  GPIO28</text>
+<line x1="1320" y1="922" x2="1330" y2="922" stroke="#166534" stroke-width="1.4"/>
+<text x="1312" y="926" class="p" text-anchor="end" fill="#6b7280">spare / ADC3  GPIO29</text>
+<rect x="470" y="223.5" width="400" height="123.0" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="241.5" class="t" fill="#1e40af">Decoupling (+3V3)</text>
+<text x="479" y="259.5" class="b">100 nF at every IOVDD pin (×6), QSPI_IOVDD and USB_OTP_VDD,</text>
+<text x="479" y="275.0" class="b">   each right at the pin.</text>
+<text x="479" y="290.5" class="b">ADC_AVDD: 100 nF (optional 33 Ω RC from +3V3 for a cleaner</text>
+<text x="479" y="306.0" class="b">   ADC).</text>
+<text x="479" y="321.5" class="b">VREG_VIN: 4.7 µF.  Bulk: 10 µF on the +3V3 plane near the</text>
+<text x="479" y="337.0" class="b">   chip.</text>
+<path d="M950,159 L942,159 L942,411 L950,411" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,285.0 L888.0,285.0 L888.0,285.0 L870,285.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="470" y="436.75" width="400" height="138.5" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="454.75" class="t" fill="#1e40af">Core 1.1 V: on-chip switching regulator</text>
+<text x="479" y="472.75" class="b">L1 3.3 µH, shielded, low DCR, ≥ 1 A saturation, from VREG_LX</text>
+<text x="479" y="488.25" class="b">   to the DVDD node.</text>
+<text x="479" y="503.75" class="b">DVDD node: 4.7 µF + 100 nF at each DVDD pin. VREG_FB</text>
+<text x="479" y="519.25" class="b">   connects to the DVDD node.</text>
+<text x="479" y="534.75" class="b">VREG_AVDD: RC filter from +3V3 (e.g. 33 Ω + 4.7 µF).</text>
+<text x="479" y="550.25" class="b">VREG_PGND: short path to the caps' GND. Copy the Pico 2</text>
+<text x="479" y="565.75" class="b">   layout for this corner.</text>
+<path d="M950,419 L942,419 L942,593 L950,593" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,506.0 L893.1428571428571,506.0 L893.1428571428571,506.0 L870,506.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="470" y="589.25" width="400" height="92.0" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="607.25" class="t" fill="#1e40af">Y1 12 MHz crystal</text>
+<text x="479" y="625.25" class="b">e.g. Abracon ABM8-272-T3. 2 × 15 pF load caps to GND (match</text>
+<text x="479" y="640.75" class="b">   the crystal's CL).</text>
+<text x="479" y="656.25" class="b">1 kΩ in series on XOUT. Keep the traces short, with a GND</text>
+<text x="479" y="671.75" class="b">   guard.</text>
+<path d="M950,601 L942,601 L942,645 L950,645" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,623.0 L898.2857142857143,623.0 L898.2857142857143,635.25 L870,635.25" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="470" y="695.25" width="400" height="76.5" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="713.25" class="t" fill="#1e40af">U3 QSPI flash + BOOTSEL</text>
+<text x="479" y="731.25" class="b">W25Q32JV (4 MB) or W25Q128JV (16 MB), 3.3 V, 100 nF.</text>
+<text x="479" y="746.75" class="b">SW1 BOOTSEL: QSPI_SS to GND via 1 kΩ. Hold it at power-up →</text>
+<text x="479" y="762.25" class="b">   USB boot (UF2 drive).</text>
+<path d="M950,653 L942,653 L942,801 L950,801" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,727.0 L903.4285714285714,727.0 L903.4285714285714,733.5 L870,733.5" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="470" y="792.75" width="400" height="76.5" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="810.75" class="t" fill="#1e40af">USB data path</text>
+<text x="479" y="828.75" class="b">R1, R2 27 Ω in series on D+ / D−, close to the chip.</text>
+<text x="479" y="844.25" class="b">Route D+/D− as a 90 Ω differential pair, no stubs. ESD part</text>
+<text x="479" y="859.75" class="b">   sits at the connector (U7).</text>
+<path d="M950,809 L942,809 L942,853 L950,853" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,831.0 L908.5714285714286,831.0 L908.5714285714286,831.0 L870,831.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="470" y="883.25" width="400" height="61.0" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="901.25" class="t" fill="#1e40af">SW2 reset</text>
+<text x="479" y="919.25" class="b">RUN to GND through the button. RUN has an internal pull-up;</text>
+<text x="479" y="934.75" class="b">   add 10 kΩ + 100 nF if the trace is long.</text>
+<path d="M950,861 L942,861 L942,879 L950,879" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,870.0 L913.7142857142857,870.0 L913.7142857142857,913.75 L870,913.75" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect x="470" y="958.25" width="400" height="61.0" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="976.25" class="t" fill="#1e40af">J3 SWD debug</text>
+<text x="479" y="994.25" class="b">3-pin JST-SH (Raspberry Pi Debug Probe style): SWCLK, GND,</text>
+<text x="479" y="1009.75" class="b">   SWDIO.</text>
+<path d="M950,887 L942,887 L942,931 L950,931" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,909.0 L918.8571428571429,909.0 L918.8571428571429,988.75 L870,988.75" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="470" y="1033.25" width="400" height="45.5" rx="7" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+<text x="479" y="1051.25" class="t" fill="#1e40af">GND</text>
+<text x="479" y="1069.25" class="b">Exposed pad = GND. Use a via array into a solid GND plane.</text>
+<path d="M950,939 L942,939 L942,957 L950,957" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M942,948.0 L924.0,948.0 L924.0,1056.0 L870,1056.0" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect x="1420" y="158.25" width="360" height="45.5" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1429" y="176.25" class="t" fill="#6d28d9">GPIO0–1 → Debug UART</text>
+<text x="1429" y="194.25" class="b">3.3 V TTL, no part needed.</text>
+<rect x="1830" y="158.25" width="330" height="45.5" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="176.25" class="t" fill="#4b5563">J9 Debug UART (3-pin)</text>
+<text x="1839" y="194.25" class="b">TX, RX, GND</text>
+<path d="M1780,181.0 L1830,181.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,159 L1338,159 L1338,203 L1330,203" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,181.0 L1406.0,181.0 L1406.0,181.0 L1420,181.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="1420" y="228.75" width="360" height="138.5" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1429" y="246.75" class="t" fill="#6d28d9">GPIO2–8 → U4 74HCT245: 3.3 V → 5 V level shifter</text>
+<text x="1429" y="264.75" class="b">VCC +5V, 100 nF. DIR = VCC (A → B), /OE = GND.</text>
+<text x="1429" y="280.25" class="b">A1–A7 ← GPIO2–8, B1–B7 → J4. HCT inputs accept 3.3 V</text>
+<text x="1429" y="295.75" class="b">   (VIH 2.0 V).</text>
+<text x="1429" y="311.25" class="b">4.7 kΩ pull-downs on STEP_X/Y/Z (GPIO2, 4, 6) → no</text>
+<text x="1429" y="326.75" class="b">   pulses during reset.</text>
+<text x="1429" y="342.25" class="b">DRV_EN: pull resistor to the driver's DISABLED level.</text>
+<text x="1429" y="357.75" class="b">Use a 74ACT245 if the drivers need &gt; 10 mA per input.</text>
+<rect x="1830" y="228.75" width="330" height="138.5" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="246.75" class="t" fill="#4b5563">J4 Stepper drivers (10-pin)</text>
+<text x="1839" y="264.75" class="b">+5V, STEP_X, DIR_X, STEP_Y, DIR_Y, STEP_Z, DIR_Z,</text>
+<text x="1839" y="280.25" class="b">   EN, GND, GND.</text>
+<text x="1839" y="295.75" class="b">Opto drivers: wire common-anode (PUL+/DIR+/ENA+</text>
+<text x="1839" y="311.25" class="b">   to +5V, PUL−… to the buffer).</text>
+<path d="M1780,298.0 L1830,298.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,211 L1338,211 L1338,385 L1330,385" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,298.0 L1400.0,298.0 L1400.0,298.0 L1420,298.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="1420" y="381.25" width="360" height="92.0" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1429" y="399.25" class="t" fill="#6d28d9">GPIO9 → Spindle switch</text>
+<text x="1429" y="417.25" class="b">Q1 AO3400 N-MOSFET (logic level), 100 Ω gate, 4.7 kΩ</text>
+<text x="1429" y="432.75" class="b">   gate pull-down → OFF at reset.</text>
+<text x="1429" y="448.25" class="b">D1 SS14 flyback across the relay coil. K1 5 V relay,</text>
+<text x="1429" y="463.75" class="b">   or drive an SSR input directly.</text>
+<rect x="1830" y="381.25" width="330" height="92.0" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="399.25" class="t" fill="#4b5563">J5 Spindle</text>
+<text x="1839" y="417.25" class="b">Relay contacts (COM, NO) or SSR control (+5V,</text>
+<text x="1839" y="432.75" class="b">   SW−).</text>
+<path d="M1780,427.25 L1830,427.25" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,393 L1338,393 L1338,411 L1330,411" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,402.0 L1394.0,402.0 L1394.0,427.25 L1420,427.25" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect x="1420" y="487.25" width="360" height="107.5" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1429" y="505.25" class="t" fill="#6d28d9">GPIO10–15 → Encoder inputs (no level shifter)</text>
+<text x="1429" y="523.25" class="b">3.3 V encoders wire straight to the RP2350 (user</text>
+<text x="1429" y="538.75" class="b">   decision).</text>
+<text x="1429" y="554.25" class="b">4.7 kΩ pull-ups to +3V3 (needed for open-collector),</text>
+<text x="1429" y="569.75" class="b">   optional 100 Ω series.</text>
+<text x="1429" y="585.25" class="b">PIO1 quadrature: A and B on adjacent GPIOs.</text>
+<rect x="1830" y="487.25" width="330" height="107.5" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="505.25" class="t" fill="#4b5563">J6–J8 Encoder X / Y / Z (4-pin)</text>
+<text x="1839" y="523.25" class="b">+3V3, GND, A, B. Keep the cables short, with GND</text>
+<text x="1839" y="538.75" class="b">   run next to A/B.</text>
+<path d="M1780,541.0 L1830,541.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,419 L1338,419 L1338,567 L1330,567" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,493.0 L1388.0,493.0 L1388.0,541.0 L1420,541.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="1420" y="608.75" width="360" height="92.0" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1429" y="626.75" class="t" fill="#6d28d9">GPIO16–21 → Switch inputs ×6</text>
+<text x="1429" y="644.75" class="b">Each: 10 kΩ pull-up to +3V3, 1 kΩ series, 100 nF to</text>
+<text x="1429" y="660.25" class="b">   GND (τ ≈ 1 ms).</text>
+<text x="1429" y="675.75" class="b">NC switch to GND: closed = OK, open / broken wire =</text>
+<text x="1429" y="691.25" class="b">   tripped (fails safe).</text>
+<rect x="1830" y="608.75" width="330" height="92.0" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="626.75" class="t" fill="#4b5563">J10–J15 Limits X−, X+, Y−, Y+, Z−, Z+</text>
+<text x="1839" y="644.75" class="b">2-pin each: SIG, GND.</text>
+<path d="M1780,654.75 L1830,654.75" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,575 L1338,575 L1338,723 L1330,723" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,649.0 L1382.0,649.0 L1382.0,654.75 L1420,654.75" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="1420" y="714.75" width="360" height="61.0" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="1429" y="732.75" class="t" fill="#b91c1c">GPIO22 → E-stop input</text>
+<text x="1429" y="750.75" class="b">Same RC input. Also feeds U5 (hardware laser gate).</text>
+<rect x="1830" y="714.75" width="330" height="61.0" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="732.75" class="t" fill="#4b5563">J16 E-stop (NC)</text>
+<text x="1839" y="750.75" class="b">Use a 2-contact E-stop: contact 2 cuts the laser</text>
+<text x="1839" y="766.25" class="b">   supply / gate directly.</text>
+<path d="M1780,745.25 L1830,745.25" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,731 L1338,731 L1338,749 L1330,749" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,740.0 L1376.0,740.0 L1376.0,745.25 L1420,745.25" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect x="1420" y="789.75" width="360" height="76.5" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1429" y="807.75" class="t" fill="#6d28d9">GPIO23–25 → Spare + status LED</text>
+<text x="1429" y="825.75" class="b">GPIO23 / 24: spare. The bare chip frees them (on the</text>
+<text x="1429" y="841.25" class="b">   Pico 2 module they were used internally).</text>
+<text x="1429" y="856.75" class="b">GPIO25: status LED + 330 Ω (optional).</text>
+<rect x="1830" y="789.75" width="330" height="76.5" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="807.75" class="t" fill="#4b5563">J17 Spare header</text>
+<text x="1839" y="825.75" class="b">GPIO23, GPIO24, GPIO29, +3V3, GND.</text>
+<path d="M1780,828.0 L1830,828.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,757 L1338,757 L1338,827 L1330,827" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,792.0 L1370.0,792.0 L1370.0,828.0 L1420,828.0" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="1420" y="880.25" width="360" height="61.0" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="1429" y="898.25" class="t" fill="#b91c1c">GPIO26 → Enclosure input</text>
+<text x="1429" y="916.25" class="b">Same RC input; also feeds U5. GPIO26 is an ADC pin:</text>
+<text x="1429" y="931.75" class="b">   3.3 V only.</text>
+<rect x="1830" y="880.25" width="330" height="61.0" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="898.25" class="t" fill="#4b5563">J18 Laser enclosure switch (NC)</text>
+<text x="1839" y="916.25" class="b">2-pin: SIG, GND.</text>
+<path d="M1780,910.75 L1830,910.75" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,835 L1338,835 L1338,853 L1330,853" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,844.0 L1364.0,844.0 L1364.0,910.75 L1420,910.75" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect x="1420" y="955.25" width="360" height="138.5" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="1429" y="973.25" class="t" fill="#b91c1c">GPIO27–28 → Hardware laser gate (5 V TTL out)</text>
+<text x="1429" y="991.25" class="b">U5 74HCT14: ESTOP_OK = NOT ESTOP, ENCL_OK = NOT</text>
+<text x="1429" y="1006.75" class="b">   ENCLOSURE.</text>
+<text x="1429" y="1022.25" class="b">U6 74HCT11 (3-input AND):</text>
+<text x="1429" y="1037.75" class="b">EN_G = LASER_EN · ESTOP_OK · ENCL_OK</text>
+<text x="1429" y="1053.25" class="b">PWM_G = LASER_PWM · EN_G · EN_G</text>
+<text x="1429" y="1068.75" class="b">4.7 kΩ pull-downs on GPIO27 / 28. VCC +5V, 100 nF</text>
+<text x="1429" y="1084.25" class="b">   each.</text>
+<rect x="1830" y="955.25" width="330" height="138.5" rx="7" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="1839" y="973.25" class="t" fill="#4b5563">J19 Laser (3-pin)</text>
+<text x="1839" y="991.25" class="b">PWM_G (5 V TTL), EN_G, GND. The laser module has</text>
+<text x="1839" y="1006.75" class="b">   its own 12–24 V supply.</text>
+<path d="M1780,1024.5 L1830,1024.5" fill="none" stroke="#334155" stroke-width="2.4"/>
+<path d="M1330,861 L1338,861 L1338,905 L1330,905" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,883.0 L1358.0,883.0 L1358.0,1024.5 L1420,1024.5" fill="none" stroke="#334155" stroke-width="2.4"/>
+<rect x="1420" y="1107.75" width="360" height="61.0" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1429" y="1125.75" class="t" fill="#6d28d9">GPIO29 → Spare / ADC3</text>
+<text x="1429" y="1143.75" class="b">Spare. Example: 24 V supply sense through a 100 k / 10</text>
+<text x="1429" y="1159.25" class="b">   k divider. Routed to J17.</text>
+<path d="M1330,913 L1338,913 L1338,931 L1330,931" fill="none" stroke="#166534" stroke-width="1.4"/>
+<path d="M1338,922.0 L1352.0,922.0 L1352.0,1138.25 L1420,1138.25" fill="none" stroke="#334155" stroke-width="1.6"/>
+<!-- gate inputs -->
+<rect x="34" y="70" width="390" height="107.5" rx="7" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6"/>
+<text x="43" y="88" class="t" fill="#c2410c">J1 USB-C receptacle (USB 2.0 device)</text>
+<text x="43" y="106.0" class="b">VBUS → F1 PTC fuse 500 mA–1 A → +5V_USB.</text>
+<text x="43" y="121.5" class="b">CC1, CC2: 5.1 kΩ to GND each (marks a device → 5 V from any</text>
+<text x="43" y="137.0" class="b">   C charger or PC).</text>
+<text x="43" y="152.5" class="b">D+ / D− (both pin pairs joined) → U7 → 27 Ω → RP2350.</text>
+<text x="43" y="168.0" class="b">Shield → GND through 1 MΩ ∥ 4.7 nF.</text>
+<rect x="34" y="203.5" width="390" height="45.5" rx="7" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6"/>
+<text x="43" y="221.5" class="t" fill="#c2410c">U7 USB ESD protection</text>
+<text x="43" y="239.5" class="b">USBLC6-2SC6 (or TPD2E2U06) on D+ / D−, right at J1.</text>
+<rect x="34" y="275.0" width="390" height="76.5" rx="7" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6"/>
+<text x="43" y="293.0" class="t" fill="#c2410c">J2 External 5 V input (optional)</text>
+<text x="43" y="311.0" class="b">Screw terminal. Use it when the board must run without the</text>
+<text x="43" y="326.5" class="b">   PC powering it, or the relay / laser logic needs more</text>
+<text x="43" y="342.0" class="b">   than USB gives.</text>
+<rect x="34" y="377.5" width="390" height="61.0" rx="7" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6"/>
+<text x="43" y="395.5" class="t" fill="#c2410c">Power OR → +5V rail</text>
+<text x="43" y="413.5" class="b">2 × LM66100 ideal diodes (or 2 × SS14 Schottky): USB and J2</text>
+<text x="43" y="429.0" class="b">   can't back-feed each other or the PC.</text>
+<rect x="34" y="464.5" width="390" height="76.5" rx="7" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6"/>
+<text x="43" y="482.5" class="t" fill="#c2410c">U2 3.3 V LDO → +3V3</text>
+<text x="43" y="500.5" class="b">AP2112K-3.3 (600 mA) or TLV75733 (1 A). 1 µF in, 1 µF + 10</text>
+<text x="43" y="516.0" class="b">   µF out.</text>
+<text x="43" y="531.5" class="b">D2 power LED on +3V3 with 1 kΩ.</text>
+<rect x="34" y="567.0" width="390" height="107.5" rx="7" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="43" y="585.0" class="t" fill="#a16207">Power budget (typical)</text>
+<text x="43" y="603.0" class="b">RP2350 + flash ≈ 40 mA @ 3.3 V. 74HCT logic &lt; 5 mA.</text>
+<text x="43" y="618.5" class="b">Driver opto inputs ≈ 3 × 2 × 10 mA = 60 mA @ 5 V. Relay</text>
+<text x="43" y="634.0" class="b">   coil ≈ 70 mA. LEDs ≈ 10 mA.</text>
+<text x="43" y="649.5" class="b">Total &lt; 250 mA: fine on USB. Motors, spindle and laser use</text>
+<text x="43" y="665.0" class="b">   their own supplies.</text>
+<path d="M229.0,177.5 L229.0,203.5" fill="none" stroke="#1e40af" stroke-width="2.4"/>
+<text x="235.0" y="193.5" class="w" fill="#1e40af">D+ / D−</text>
+<path d="M34,123.75 L24,123.75 L24,408.0 L34,408.0" fill="none" stroke="#c2410c" stroke-width="2"/>
+<text x="28" y="265.875" class="w" fill="#c2410c" transform="rotate(-90 20 265.875)">+5V_USB</text>
+<path d="M289.0,351.5 L289.0,377.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<text x="295.0" y="367.5" class="w" fill="#c2410c">+5V_EXT</text>
+<path d="M229.0,438.5 L229.0,464.5" fill="none" stroke="#c2410c" stroke-width="2.4"/>
+<text x="235.0" y="454.5" class="w" fill="#c2410c">+5V</text>
+<path d="M424,226.25 L446,226.25 L446,831.0 L470,831.0" fill="none" stroke="#1e40af" stroke-width="2.4"/>
+<text x="372" y="220.25" class="w" fill="#1e40af">D+ / D−</text>
+<rect x="34" y="706.5" width="390" height="123.0" rx="7" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="43" y="724.5" class="t" fill="#a16207">Level shifting summary</text>
+<text x="43" y="742.5" class="b">3.3 V → 5 V: U4 74HCT245 (STEP / DIR / EN) and U5 / U6</text>
+<text x="43" y="758.0" class="b">   74HCT (laser, 5 V TTL).</text>
+<text x="43" y="773.5" class="b">5 V → 3.3 V: none needed. No 5 V signal enters the RP2350:</text>
+<text x="43" y="789.0" class="b">   switches pull up to +3V3 and the encoders are 3.3 V.</text>
+<text x="43" y="804.5" class="b">Every 74HCT part runs from +5V; its inputs accept the</text>
+<text x="43" y="820.0" class="b">   RP2350's 3.3 V highs.</text>
+<rect x="34" y="849.5" width="390" height="123.0" rx="7" fill="#fefce8" stroke="#a16207" stroke-width="1.6"/>
+<text x="43" y="867.5" class="t" fill="#a16207">Power nets</text>
+<text x="43" y="885.5" class="b">+5V: USB VBUS or J2 → U4, U5, U6, K1, J4, J5.</text>
+<text x="43" y="901.0" class="b">+3V3: U2 → RP2350 IOVDD, flash, pull-ups, encoders.</text>
+<text x="43" y="916.5" class="b">1V1 (DVDD): made inside the RP2350 by its own regulator +</text>
+<text x="43" y="932.0" class="b">   L1.</text>
+<text x="43" y="947.5" class="b">GND: one solid plane. Motor and spindle grounds return at</text>
+<text x="43" y="963.0" class="b">   their own supplies.</text>
+<rect x="34" y="992.5" width="390" height="92.0" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="43" y="1010.5" class="t" fill="#b91c1c">Safety outputs at reset</text>
+<text x="43" y="1028.5" class="b">RP2350 GPIOs float during reset (internal pull-downs aren't</text>
+<text x="43" y="1044.0" class="b">   reliable: erratum RP2350-E9). So every output that must</text>
+<text x="43" y="1059.5" class="b">   stay OFF has an external pull-down of 8.2 kΩ or less</text>
+<text x="43" y="1075.0" class="b">   (4.7 kΩ used): STEP ×3, SPINDLE, LASER_PWM, LASER_EN.</text>
+<text x="20" y="1216" class="s">Values follow the RP2350 datasheet (hardware design section) and the Pico 2 reference design. Check them against the current datasheet before PCB layout.</text>
+</svg>
